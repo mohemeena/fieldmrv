@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+*.sqlite
+node_modules/
+
+/backups/
+/deployment/pilot.env
+/evaluation/results/participant-*

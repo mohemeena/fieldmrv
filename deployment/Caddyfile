@@ -1,0 +1,6 @@
+{$FIELD_DOMAIN} {
+    request_body {
+        max_size 112MB
+    }
+    reverse_proxy app:8000
+}

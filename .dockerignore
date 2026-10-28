@@ -1,0 +1,14 @@
+.git
+**/.venv
+**/__pycache__
+**/node_modules
+**/.env
+**/pilot.env
+backups
+evaluation/results
+.pytest_cache
+
+**/.aws
+**/.codex
+**/.agents
+**/*.sqlite

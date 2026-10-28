@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="user-id" content="{{ user.id }}">
+  <title>FieldMRV · Record activity</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='field.css') }}">
+  <script defer src="{{ url_for('static', filename='field.js') }}"></script>
+</head>
+<body>
+  <header><a href="/" class="brand">Field<span>MRV</span></a><div class="account"><span>{{ user.username }} · Farmer</span><form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary" type="submit">Sign out</button></form></div></header>
+  <main>
+    <p class="eyebrow">FIELD EVIDENCE</p>
+    <h1>Record your work.</h1><p><a href="/field/reports">View my past reports</a> (online)</p>
+    <p class="intro">Capture project evidence in the field. Your draft saves on this device and automatically syncs to your account when connected.</p>
+    <p id="message" role="status" aria-live="polite">Loading your assigned projects…</p>
+    <p id="sync-status" role="status" aria-live="polite">Loading your saved draft…</p>
+    <div id="draft-conflict" class="card" hidden><p>Your account has a newer draft. Your device copy is preserved until you choose.</p><button id="use-server-draft" type="button" class="secondary">Use account draft</button> <button id="keep-device-draft" type="button">Keep this device's draft</button></div>
+    <form id="activity-form">
+      <fieldset id="fields" disabled>
+        <section class="card">
+          <div class="section-title"><span>01</span><h2>Where & when</h2></div>
+          <div class="grid">
+            <label>Project<select id="project" required><option value="">Choose a project</option></select></label>
+            <label>Site<select id="site" required><option value="">Choose a site</option></select></label>
+          </div>
+        </section>
+        <section class="card">
+          <div class="section-title"><span>02</span><h2>Batch details</h2></div>
+          <div id="project-fields" class="grid"></div>
+          <label>Batch / record reference<input id="batch" maxlength="200"></label>
+          <label>Field notes<textarea id="notes" rows="3" maxlength="4000"></textarea></label>
+        </section>
+        <section class="card">
+          <div class="section-title"><span>03</span><h2>Photo location verification</h2></div>
+          <p id="location-status">Photo GPS metadata is checked automatically against the site after upload. Upload original photos with camera location tags enabled.</p>
+          <button type="button" id="capture-location" class="secondary">Capture optional browser location</button>
+        </section>
+        <section class="card"><h2>Photo evidence</h2><p id="evidence-help"></p><div id="photo-fields"></div><p>JPG/JPEG, PNG, or WebP; up to 10 MB per photo. Choose distinct photos for each category.</p></section>
+        <p class="hint">Submitting locks this record until confirmation. Drafts and photos save on this device and sync when connected.</p>
+        <details><summary>Optional file backup</summary><label>Restore exported backup<input id="import-backup" type="file" accept="application/json,.json"></label><button type="button" id="export-backup" class="secondary">Export backup</button></details>
+        <button id="queue-report" type="button" class="secondary">Save to queue & start next report</button><button id="clear-draft" type="button" class="secondary">Clear saved draft</button><div class="actions"><button type="button" id="save-draft" class="secondary">Save draft</button><button type="submit" id="submit">Submit activity →</button></div>
+      </fieldset>
+    </form>
+    <section class="card"><h2>Reports waiting to sync</h2><p id="queue-count">0 reports waiting on this device</p><p>Queued reports stay on this device until confirmed by the server. Keep a file backup before clearing browser storage.</p><button id="sync-queue" type="button" class="secondary">Sync queued reports</button><p id="queue-progress" role="status"></p><div id="report-queue"></div></section>
+    <footer>Built for work in the field · Open online once to prepare offline access.</footer>
+  </main>
+</body>
+</html>

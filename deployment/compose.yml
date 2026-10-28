@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: fieldmrv
+      POSTGRES_USER: fieldmrv
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a strong POSTGRES_PASSWORD in pilot.env}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fieldmrv -d fieldmrv"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+  migrate:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    env_file: ${PILOT_ENV_FILE:-pilot.env}
+    command: ["flask", "--app", "app", "db", "upgrade"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+  app:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    env_file: ${PILOT_ENV_FILE:-pilot.env}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    expose: ["8000"]
+  mail-worker:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    env_file: ${PILOT_ENV_FILE:-pilot.env}
+    command: ["sh", "-c", "while true; do flask --app app notifications send-mail; flask --app app uploads cleanup; sleep 60; done"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  proxy:
+    image: caddy:2
+    environment:
+      FIELD_DOMAIN: ${FIELD_DOMAIN:?Set FIELD_DOMAIN to your DNS hostname}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - proxy_config:/config
+    depends_on: [app]
+    restart: unless-stopped
+volumes:
+  database:
+  certificates:
+  proxy_config:

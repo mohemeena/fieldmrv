@@ -1,0 +1,465 @@
+{
+  "scope": "Synthetic API benchmark only; not participant outcomes or real-world accuracy.",
+  "mode": "rules-only",
+  "case_count": 40,
+  "true_positive": 32,
+  "false_positive": 0,
+  "false_negative": 4,
+  "true_negative": 4,
+  "precision": 1.0,
+  "recall": 0.8888888888888888,
+  "results": [
+    {
+      "id": "95e06fa0-cb35-5491-9b22-ef38c115d43d",
+      "case": "clean",
+      "project_type": "biochar",
+      "expected_issue": false,
+      "detected_issue": false,
+      "http_status": 201,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "6e527140-2df8-51d1-8aa4-bd9c03ffda69",
+      "case": "missing_required",
+      "project_type": "biochar",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 400,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "16648ed4-53d6-55df-891b-edeb5e0c7f53",
+      "case": "invalid_quantity",
+      "project_type": "biochar",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 400,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "966a7294-601c-5ac1-ac17-9bfc5d29723f",
+      "case": "wrong_site",
+      "project_type": "biochar",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "PHOTO_GPS_OUTSIDE_SITE"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "05838b1c-e28b-55a1-9c7e-49ed4a20d881",
+      "case": "missing_gps",
+      "project_type": "biochar",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "PHOTO_GPS_MISSING_GPS"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "5dd50524-cab8-5d72-88bf-337933327c98",
+      "case": "corrupt_photo",
+      "project_type": "biochar",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 400,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "1705a16b-56a5-5f51-a317-50c3ea9656a0",
+      "case": "reused_photo",
+      "project_type": "biochar",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "QUALITY_REUSED_PHOTO",
+        "QUALITY_REUSED_PHOTO"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "cc329d46-cbab-572e-8694-81170850e27c",
+      "case": "stale_photo",
+      "project_type": "biochar",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "QUALITY_PHOTO_DATE_MISMATCH",
+        "QUALITY_STALE_PHOTO"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "043ad654-348a-52bc-a616-34defbb39bd9",
+      "case": "future_photo",
+      "project_type": "biochar",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "QUALITY_PHOTO_DATE_MISMATCH",
+        "QUALITY_PHOTO_TIME_FUTURE"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "212d4d14-200a-5873-b6b2-006d535b8b60",
+      "case": "contradictory_notes",
+      "project_type": "biochar",
+      "expected_issue": true,
+      "detected_issue": false,
+      "http_status": 201,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "37a703b7-5126-5927-b217-5c92269a5c9c",
+      "case": "clean",
+      "project_type": "forestry",
+      "expected_issue": false,
+      "detected_issue": false,
+      "http_status": 201,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "9436cc61-5b31-53bf-8d7d-454d121f2950",
+      "case": "missing_required",
+      "project_type": "forestry",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 400,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "4010a826-251c-5c91-acf4-82707a527287",
+      "case": "invalid_quantity",
+      "project_type": "forestry",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 400,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "55441804-91f0-5c75-ad10-ff0065b10b99",
+      "case": "wrong_site",
+      "project_type": "forestry",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "PHOTO_GPS_OUTSIDE_SITE"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "498f0b1f-bc25-5d98-bd54-455a69b8f442",
+      "case": "missing_gps",
+      "project_type": "forestry",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "PHOTO_GPS_MISSING_GPS"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "4b5aee5b-472a-506a-93b4-3e87f5e7be39",
+      "case": "corrupt_photo",
+      "project_type": "forestry",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 400,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "f8bd157f-bc49-5e90-98e3-7a48eb740c3a",
+      "case": "reused_photo",
+      "project_type": "forestry",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "QUALITY_REUSED_PHOTO",
+        "QUALITY_REUSED_PHOTO"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "2a7de3e9-87ee-53fb-98af-bb1dbeac92c2",
+      "case": "stale_photo",
+      "project_type": "forestry",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "QUALITY_PHOTO_DATE_MISMATCH",
+        "QUALITY_STALE_PHOTO"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "a31d7e5b-0ac8-52d9-84ed-333cedd233d8",
+      "case": "future_photo",
+      "project_type": "forestry",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "QUALITY_PHOTO_TIME_FUTURE",
+        "QUALITY_PHOTO_DATE_MISMATCH"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "fe047ba7-34ff-50d1-9f78-726f64c6044a",
+      "case": "contradictory_notes",
+      "project_type": "forestry",
+      "expected_issue": true,
+      "detected_issue": false,
+      "http_status": 201,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "76135959-4dcf-5c5a-8815-362f8ee500e8",
+      "case": "clean",
+      "project_type": "soil_carbon",
+      "expected_issue": false,
+      "detected_issue": false,
+      "http_status": 201,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "3c19980b-9e54-5b36-87fc-2543ec5192bb",
+      "case": "missing_required",
+      "project_type": "soil_carbon",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 400,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "de9c2ec0-53a3-538d-9979-ee840a816c4f",
+      "case": "invalid_quantity",
+      "project_type": "soil_carbon",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 400,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "ba3ac21d-bc03-5ed3-b900-ebc00fa39f44",
+      "case": "wrong_site",
+      "project_type": "soil_carbon",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "PHOTO_GPS_OUTSIDE_SITE"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "d64e7e66-e9ad-55ee-9d14-be2d2f681998",
+      "case": "missing_gps",
+      "project_type": "soil_carbon",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "PHOTO_GPS_MISSING_GPS"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "212fb10d-ad5a-5f49-81aa-ae8c2fbd66d4",
+      "case": "corrupt_photo",
+      "project_type": "soil_carbon",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 400,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "f4496cf9-3aaa-58ef-9e06-5acef0e06519",
+      "case": "reused_photo",
+      "project_type": "soil_carbon",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "QUALITY_REUSED_PHOTO",
+        "QUALITY_REUSED_PHOTO"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "70788a45-856f-5a45-8661-9ff7982db90d",
+      "case": "stale_photo",
+      "project_type": "soil_carbon",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "QUALITY_STALE_PHOTO",
+        "QUALITY_PHOTO_DATE_MISMATCH"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "7a63f10a-d7a4-5f72-8016-2511ebe6300a",
+      "case": "future_photo",
+      "project_type": "soil_carbon",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "QUALITY_PHOTO_DATE_MISMATCH",
+        "QUALITY_PHOTO_TIME_FUTURE"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "4ba4a4ca-5176-588a-81a8-c4c5a687596c",
+      "case": "contradictory_notes",
+      "project_type": "soil_carbon",
+      "expected_issue": true,
+      "detected_issue": false,
+      "http_status": 201,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "dbd66695-a7f2-5a7a-a847-78ffc31c8129",
+      "case": "clean",
+      "project_type": "cookstoves",
+      "expected_issue": false,
+      "detected_issue": false,
+      "http_status": 201,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "47d6c1bd-81ac-5a03-9d31-81991d859168",
+      "case": "missing_required",
+      "project_type": "cookstoves",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 400,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "e0f84701-8ee0-51ef-9b29-45a8d115472c",
+      "case": "invalid_quantity",
+      "project_type": "cookstoves",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 400,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "d4212f85-73d8-5605-bd75-f864509e94f3",
+      "case": "wrong_site",
+      "project_type": "cookstoves",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "PHOTO_GPS_OUTSIDE_SITE"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "6a9416e4-496b-5c73-b655-05ed9aaccedc",
+      "case": "missing_gps",
+      "project_type": "cookstoves",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "PHOTO_GPS_MISSING_GPS"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "259f818d-29ad-58fa-a648-4ae61311fb75",
+      "case": "corrupt_photo",
+      "project_type": "cookstoves",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 400,
+      "flag_codes": [],
+      "ai_failure": null
+    },
+    {
+      "id": "e52830e9-6630-5f6b-b28c-b5b34c4237dd",
+      "case": "reused_photo",
+      "project_type": "cookstoves",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "QUALITY_REUSED_PHOTO",
+        "QUALITY_REUSED_PHOTO"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "5de054b9-9474-53bf-a30c-a58e12b25c16",
+      "case": "stale_photo",
+      "project_type": "cookstoves",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "QUALITY_STALE_PHOTO",
+        "QUALITY_PHOTO_DATE_MISMATCH"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "51bf0bcb-d8e9-5907-8396-53af7c69b75f",
+      "case": "future_photo",
+      "project_type": "cookstoves",
+      "expected_issue": true,
+      "detected_issue": true,
+      "http_status": 201,
+      "flag_codes": [
+        "QUALITY_PHOTO_DATE_MISMATCH",
+        "QUALITY_PHOTO_TIME_FUTURE"
+      ],
+      "ai_failure": null
+    },
+    {
+      "id": "190b053f-f5a4-5bc9-b6e0-66f5507983c7",
+      "case": "contradictory_notes",
+      "project_type": "cookstoves",
+      "expected_issue": true,
+      "detected_issue": false,
+      "http_status": 201,
+      "flag_codes": [],
+      "ai_failure": null
+    }
+  ]
+}

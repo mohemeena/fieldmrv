@@ -1,0 +1,47 @@
+const {chromium, devices} = require('playwright');
+const fs = require('fs'), path = require('path'), assert = require('node:assert/strict');
+const artifactDir = process.env.FIELD_MRV_TEST_DIR || '/tmp/fieldmrv-browser';
+const fixture = JSON.parse(fs.readFileSync(path.join(artifactDir,'fixture.json')));
+(async () => {
+  const browser = await chromium.launch({...(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {channel:'chrome'}), headless:true});
+  try {
+    const context = await browser.newContext({...devices['iPhone 13']});
+    const page = await context.newPage(), errors=[];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto('http://127.0.0.1:5063/login');
+    await page.getByLabel('Username').fill('projectmanager1');
+    await page.getByLabel('Password').fill('Manager123!');
+    await page.getByRole('button',{name:'Log in',exact:true}).click();
+    await page.waitForURL('**/manager');
+    await page.selectOption('#project',fixture.project);
+    await page.getByText('1 activities loaded.',{exact:true}).waitFor();
+    await page.route('**/ai-review/config', route => route.fulfill({json:{enabled:false,provider:'OpenAI'}}));
+    await page.locator('#records').getByRole('button',{name:'View',exact:true}).click();
+    await page.getByText('AI review is unavailable.',{exact:false}).waitFor();
+    assert(await page.getByRole('button',{name:'Run AI review',exact:true}).isDisabled());
+    await page.getByRole('button',{name:'Close',exact:true}).click();
+    await page.unroute('**/ai-review/config');
+    await page.locator('#records').getByRole('button',{name:'View',exact:true}).click();
+    await page.getByText('Ready. AI suggestions',{exact:false}).waitFor();
+    assert(!(await page.locator('#ai-include-photos').isChecked()));
+    await page.getByRole('button',{name:'Run AI review',exact:true}).click();
+    await page.getByText('AI suggestion — human review required',{exact:true}).waitFor();
+    await page.waitForFunction(() => !document.querySelector('#decision').disabled);
+    assert(await page.getByRole('button',{name:'Save review',exact:true}).isEnabled());
+    await page.selectOption('#decision','approved');
+    await page.getByRole('button',{name:'Save review',exact:true}).click();
+    await page.getByText('Resolve or dismiss open flags before accepting the report.',{exact:true}).waitFor();
+    const flag = page.locator('#flag-editor>[data-source=llm]');
+    assert.equal(await flag.count(),1);
+    await flag.locator('select[name=status]').selectOption('dismissed');
+    await flag.getByLabel('Resolution note',{exact:true}).fill('Human checked the batch record and confirmed the quantity.');
+    await page.getByRole('button',{name:'Save review',exact:true}).click();
+    await page.getByText('Review saved.',{exact:true}).waitFor();
+    await page.getByText('Review, correction and resolution history',{exact:true}).click();
+    await page.getByText('AI review (gpt-4.1-mini-2025-04-14',{exact:false}).waitFor();
+    assert(await page.getByRole('button',{name:'Run AI review',exact:true}).isDisabled());
+    await page.screenshot({path:path.join(artifactDir,'ai-review-phone.png'),fullPage:true});
+    assert.deepEqual(errors,[]);
+    console.log('AI phone UI: disabled setup, metadata-only default, mocked AI finding, human resolution, and audit timeline passed. No real provider call.');
+  } finally { await browser.close(); }
+})().catch(error => {console.error(error); process.exit(1);});

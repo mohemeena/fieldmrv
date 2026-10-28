@@ -1,0 +1,1 @@
+participant_id,role,condition,task_id,case_id,device,browser,start_time,end_time,duration_seconds,completed,true_positives,false_positives,false_negatives,correction_rounds,sync_retries,assistance_count,notes

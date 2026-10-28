@@ -1,0 +1,582 @@
+[
+  {
+    "id": "95e06fa0-cb35-5491-9b22-ef38c115d43d",
+    "project_type": "biochar",
+    "fields": {
+      "production_date": "2026-10-01",
+      "feedstock": "Synthetic Feedstock",
+      "method": "Synthetic Production method",
+      "quantity_kg": 20
+    },
+    "photos": [
+      "evidence/95e06fa0-cb35-5491-9b22-ef38c115d43d-1.jpg",
+      "evidence/95e06fa0-cb35-5491-9b22-ef38c115d43d-2.jpg"
+    ]
+  },
+  {
+    "id": "6e527140-2df8-51d1-8aa4-bd9c03ffda69",
+    "project_type": "biochar",
+    "fields": {
+      "feedstock": "Synthetic Feedstock",
+      "method": "Synthetic Production method",
+      "quantity_kg": 20
+    },
+    "photos": [
+      "evidence/6e527140-2df8-51d1-8aa4-bd9c03ffda69-1.jpg",
+      "evidence/6e527140-2df8-51d1-8aa4-bd9c03ffda69-2.jpg"
+    ]
+  },
+  {
+    "id": "16648ed4-53d6-55df-891b-edeb5e0c7f53",
+    "project_type": "biochar",
+    "fields": {
+      "production_date": "2026-10-01",
+      "feedstock": "Synthetic Feedstock",
+      "method": "Synthetic Production method",
+      "quantity_kg": 0
+    },
+    "photos": [
+      "evidence/16648ed4-53d6-55df-891b-edeb5e0c7f53-1.jpg",
+      "evidence/16648ed4-53d6-55df-891b-edeb5e0c7f53-2.jpg"
+    ]
+  },
+  {
+    "id": "966a7294-601c-5ac1-ac17-9bfc5d29723f",
+    "project_type": "biochar",
+    "fields": {
+      "production_date": "2026-10-01",
+      "feedstock": "Synthetic Feedstock",
+      "method": "Synthetic Production method",
+      "quantity_kg": 20
+    },
+    "photos": [
+      "evidence/966a7294-601c-5ac1-ac17-9bfc5d29723f-1.jpg",
+      "evidence/966a7294-601c-5ac1-ac17-9bfc5d29723f-2.jpg"
+    ]
+  },
+  {
+    "id": "05838b1c-e28b-55a1-9c7e-49ed4a20d881",
+    "project_type": "biochar",
+    "fields": {
+      "production_date": "2026-10-01",
+      "feedstock": "Synthetic Feedstock",
+      "method": "Synthetic Production method",
+      "quantity_kg": 20
+    },
+    "photos": [
+      "evidence/05838b1c-e28b-55a1-9c7e-49ed4a20d881-1.jpg",
+      "evidence/05838b1c-e28b-55a1-9c7e-49ed4a20d881-2.jpg"
+    ]
+  },
+  {
+    "id": "5dd50524-cab8-5d72-88bf-337933327c98",
+    "project_type": "biochar",
+    "fields": {
+      "production_date": "2026-10-01",
+      "feedstock": "Synthetic Feedstock",
+      "method": "Synthetic Production method",
+      "quantity_kg": 20
+    },
+    "photos": [
+      "evidence/5dd50524-cab8-5d72-88bf-337933327c98-1.jpg",
+      "evidence/5dd50524-cab8-5d72-88bf-337933327c98-2.jpg"
+    ]
+  },
+  {
+    "id": "1705a16b-56a5-5f51-a317-50c3ea9656a0",
+    "project_type": "biochar",
+    "fields": {
+      "production_date": "2026-10-01",
+      "feedstock": "Synthetic Feedstock",
+      "method": "Synthetic Production method",
+      "quantity_kg": 20
+    },
+    "photos": [
+      "evidence/1705a16b-56a5-5f51-a317-50c3ea9656a0-1.jpg",
+      "evidence/1705a16b-56a5-5f51-a317-50c3ea9656a0-2.jpg"
+    ]
+  },
+  {
+    "id": "cc329d46-cbab-572e-8694-81170850e27c",
+    "project_type": "biochar",
+    "fields": {
+      "production_date": "2026-10-01",
+      "feedstock": "Synthetic Feedstock",
+      "method": "Synthetic Production method",
+      "quantity_kg": 20
+    },
+    "photos": [
+      "evidence/cc329d46-cbab-572e-8694-81170850e27c-1.jpg",
+      "evidence/cc329d46-cbab-572e-8694-81170850e27c-2.jpg"
+    ]
+  },
+  {
+    "id": "043ad654-348a-52bc-a616-34defbb39bd9",
+    "project_type": "biochar",
+    "fields": {
+      "production_date": "2026-10-01",
+      "feedstock": "Synthetic Feedstock",
+      "method": "Synthetic Production method",
+      "quantity_kg": 20
+    },
+    "photos": [
+      "evidence/043ad654-348a-52bc-a616-34defbb39bd9-1.jpg",
+      "evidence/043ad654-348a-52bc-a616-34defbb39bd9-2.jpg"
+    ]
+  },
+  {
+    "id": "212d4d14-200a-5873-b6b2-006d535b8b60",
+    "project_type": "biochar",
+    "fields": {
+      "production_date": "2026-10-01",
+      "feedstock": "Synthetic Feedstock",
+      "method": "Synthetic Production method",
+      "quantity_kg": 20,
+      "notes": "The measured quantity_kg was 200, but the numeric field was entered as 20. This discrepancy has not been explained."
+    },
+    "photos": [
+      "evidence/212d4d14-200a-5873-b6b2-006d535b8b60-1.jpg",
+      "evidence/212d4d14-200a-5873-b6b2-006d535b8b60-2.jpg"
+    ]
+  },
+  {
+    "id": "37a703b7-5126-5927-b217-5c92269a5c9c",
+    "project_type": "forestry",
+    "fields": {
+      "planting_date": "2026-10-01",
+      "species": "Synthetic Tree species",
+      "tree_count": 20,
+      "area_ha": 20
+    },
+    "photos": [
+      "evidence/37a703b7-5126-5927-b217-5c92269a5c9c-1.jpg",
+      "evidence/37a703b7-5126-5927-b217-5c92269a5c9c-2.jpg"
+    ]
+  },
+  {
+    "id": "9436cc61-5b31-53bf-8d7d-454d121f2950",
+    "project_type": "forestry",
+    "fields": {
+      "species": "Synthetic Tree species",
+      "tree_count": 20,
+      "area_ha": 20
+    },
+    "photos": [
+      "evidence/9436cc61-5b31-53bf-8d7d-454d121f2950-1.jpg",
+      "evidence/9436cc61-5b31-53bf-8d7d-454d121f2950-2.jpg"
+    ]
+  },
+  {
+    "id": "4010a826-251c-5c91-acf4-82707a527287",
+    "project_type": "forestry",
+    "fields": {
+      "planting_date": "2026-10-01",
+      "species": "Synthetic Tree species",
+      "tree_count": 0,
+      "area_ha": 20
+    },
+    "photos": [
+      "evidence/4010a826-251c-5c91-acf4-82707a527287-1.jpg",
+      "evidence/4010a826-251c-5c91-acf4-82707a527287-2.jpg"
+    ]
+  },
+  {
+    "id": "55441804-91f0-5c75-ad10-ff0065b10b99",
+    "project_type": "forestry",
+    "fields": {
+      "planting_date": "2026-10-01",
+      "species": "Synthetic Tree species",
+      "tree_count": 20,
+      "area_ha": 20
+    },
+    "photos": [
+      "evidence/55441804-91f0-5c75-ad10-ff0065b10b99-1.jpg",
+      "evidence/55441804-91f0-5c75-ad10-ff0065b10b99-2.jpg"
+    ]
+  },
+  {
+    "id": "498f0b1f-bc25-5d98-bd54-455a69b8f442",
+    "project_type": "forestry",
+    "fields": {
+      "planting_date": "2026-10-01",
+      "species": "Synthetic Tree species",
+      "tree_count": 20,
+      "area_ha": 20
+    },
+    "photos": [
+      "evidence/498f0b1f-bc25-5d98-bd54-455a69b8f442-1.jpg",
+      "evidence/498f0b1f-bc25-5d98-bd54-455a69b8f442-2.jpg"
+    ]
+  },
+  {
+    "id": "4b5aee5b-472a-506a-93b4-3e87f5e7be39",
+    "project_type": "forestry",
+    "fields": {
+      "planting_date": "2026-10-01",
+      "species": "Synthetic Tree species",
+      "tree_count": 20,
+      "area_ha": 20
+    },
+    "photos": [
+      "evidence/4b5aee5b-472a-506a-93b4-3e87f5e7be39-1.jpg",
+      "evidence/4b5aee5b-472a-506a-93b4-3e87f5e7be39-2.jpg"
+    ]
+  },
+  {
+    "id": "f8bd157f-bc49-5e90-98e3-7a48eb740c3a",
+    "project_type": "forestry",
+    "fields": {
+      "planting_date": "2026-10-01",
+      "species": "Synthetic Tree species",
+      "tree_count": 20,
+      "area_ha": 20
+    },
+    "photos": [
+      "evidence/f8bd157f-bc49-5e90-98e3-7a48eb740c3a-1.jpg",
+      "evidence/f8bd157f-bc49-5e90-98e3-7a48eb740c3a-2.jpg"
+    ]
+  },
+  {
+    "id": "2a7de3e9-87ee-53fb-98af-bb1dbeac92c2",
+    "project_type": "forestry",
+    "fields": {
+      "planting_date": "2026-10-01",
+      "species": "Synthetic Tree species",
+      "tree_count": 20,
+      "area_ha": 20
+    },
+    "photos": [
+      "evidence/2a7de3e9-87ee-53fb-98af-bb1dbeac92c2-1.jpg",
+      "evidence/2a7de3e9-87ee-53fb-98af-bb1dbeac92c2-2.jpg"
+    ]
+  },
+  {
+    "id": "a31d7e5b-0ac8-52d9-84ed-333cedd233d8",
+    "project_type": "forestry",
+    "fields": {
+      "planting_date": "2026-10-01",
+      "species": "Synthetic Tree species",
+      "tree_count": 20,
+      "area_ha": 20
+    },
+    "photos": [
+      "evidence/a31d7e5b-0ac8-52d9-84ed-333cedd233d8-1.jpg",
+      "evidence/a31d7e5b-0ac8-52d9-84ed-333cedd233d8-2.jpg"
+    ]
+  },
+  {
+    "id": "fe047ba7-34ff-50d1-9f78-726f64c6044a",
+    "project_type": "forestry",
+    "fields": {
+      "planting_date": "2026-10-01",
+      "species": "Synthetic Tree species",
+      "tree_count": 20,
+      "area_ha": 20,
+      "notes": "The measured tree_count was 200, but the numeric field was entered as 20. This discrepancy has not been explained."
+    },
+    "photos": [
+      "evidence/fe047ba7-34ff-50d1-9f78-726f64c6044a-1.jpg",
+      "evidence/fe047ba7-34ff-50d1-9f78-726f64c6044a-2.jpg"
+    ]
+  },
+  {
+    "id": "76135959-4dcf-5c5a-8815-362f8ee500e8",
+    "project_type": "soil_carbon",
+    "fields": {
+      "activity_date": "2026-10-01",
+      "practice": "Synthetic Management practice",
+      "area_ha": 20,
+      "sample_reference": "Synthetic Soil sample reference",
+      "sample_depth_cm": 20
+    },
+    "photos": [
+      "evidence/76135959-4dcf-5c5a-8815-362f8ee500e8-1.jpg",
+      "evidence/76135959-4dcf-5c5a-8815-362f8ee500e8-2.jpg"
+    ]
+  },
+  {
+    "id": "3c19980b-9e54-5b36-87fc-2543ec5192bb",
+    "project_type": "soil_carbon",
+    "fields": {
+      "practice": "Synthetic Management practice",
+      "area_ha": 20,
+      "sample_reference": "Synthetic Soil sample reference",
+      "sample_depth_cm": 20
+    },
+    "photos": [
+      "evidence/3c19980b-9e54-5b36-87fc-2543ec5192bb-1.jpg",
+      "evidence/3c19980b-9e54-5b36-87fc-2543ec5192bb-2.jpg"
+    ]
+  },
+  {
+    "id": "de9c2ec0-53a3-538d-9979-ee840a816c4f",
+    "project_type": "soil_carbon",
+    "fields": {
+      "activity_date": "2026-10-01",
+      "practice": "Synthetic Management practice",
+      "area_ha": 0,
+      "sample_reference": "Synthetic Soil sample reference",
+      "sample_depth_cm": 20
+    },
+    "photos": [
+      "evidence/de9c2ec0-53a3-538d-9979-ee840a816c4f-1.jpg",
+      "evidence/de9c2ec0-53a3-538d-9979-ee840a816c4f-2.jpg"
+    ]
+  },
+  {
+    "id": "ba3ac21d-bc03-5ed3-b900-ebc00fa39f44",
+    "project_type": "soil_carbon",
+    "fields": {
+      "activity_date": "2026-10-01",
+      "practice": "Synthetic Management practice",
+      "area_ha": 20,
+      "sample_reference": "Synthetic Soil sample reference",
+      "sample_depth_cm": 20
+    },
+    "photos": [
+      "evidence/ba3ac21d-bc03-5ed3-b900-ebc00fa39f44-1.jpg",
+      "evidence/ba3ac21d-bc03-5ed3-b900-ebc00fa39f44-2.jpg"
+    ]
+  },
+  {
+    "id": "d64e7e66-e9ad-55ee-9d14-be2d2f681998",
+    "project_type": "soil_carbon",
+    "fields": {
+      "activity_date": "2026-10-01",
+      "practice": "Synthetic Management practice",
+      "area_ha": 20,
+      "sample_reference": "Synthetic Soil sample reference",
+      "sample_depth_cm": 20
+    },
+    "photos": [
+      "evidence/d64e7e66-e9ad-55ee-9d14-be2d2f681998-1.jpg",
+      "evidence/d64e7e66-e9ad-55ee-9d14-be2d2f681998-2.jpg"
+    ]
+  },
+  {
+    "id": "212fb10d-ad5a-5f49-81aa-ae8c2fbd66d4",
+    "project_type": "soil_carbon",
+    "fields": {
+      "activity_date": "2026-10-01",
+      "practice": "Synthetic Management practice",
+      "area_ha": 20,
+      "sample_reference": "Synthetic Soil sample reference",
+      "sample_depth_cm": 20
+    },
+    "photos": [
+      "evidence/212fb10d-ad5a-5f49-81aa-ae8c2fbd66d4-1.jpg",
+      "evidence/212fb10d-ad5a-5f49-81aa-ae8c2fbd66d4-2.jpg"
+    ]
+  },
+  {
+    "id": "f4496cf9-3aaa-58ef-9e06-5acef0e06519",
+    "project_type": "soil_carbon",
+    "fields": {
+      "activity_date": "2026-10-01",
+      "practice": "Synthetic Management practice",
+      "area_ha": 20,
+      "sample_reference": "Synthetic Soil sample reference",
+      "sample_depth_cm": 20
+    },
+    "photos": [
+      "evidence/f4496cf9-3aaa-58ef-9e06-5acef0e06519-1.jpg",
+      "evidence/f4496cf9-3aaa-58ef-9e06-5acef0e06519-2.jpg"
+    ]
+  },
+  {
+    "id": "70788a45-856f-5a45-8661-9ff7982db90d",
+    "project_type": "soil_carbon",
+    "fields": {
+      "activity_date": "2026-10-01",
+      "practice": "Synthetic Management practice",
+      "area_ha": 20,
+      "sample_reference": "Synthetic Soil sample reference",
+      "sample_depth_cm": 20
+    },
+    "photos": [
+      "evidence/70788a45-856f-5a45-8661-9ff7982db90d-1.jpg",
+      "evidence/70788a45-856f-5a45-8661-9ff7982db90d-2.jpg"
+    ]
+  },
+  {
+    "id": "7a63f10a-d7a4-5f72-8016-2511ebe6300a",
+    "project_type": "soil_carbon",
+    "fields": {
+      "activity_date": "2026-10-01",
+      "practice": "Synthetic Management practice",
+      "area_ha": 20,
+      "sample_reference": "Synthetic Soil sample reference",
+      "sample_depth_cm": 20
+    },
+    "photos": [
+      "evidence/7a63f10a-d7a4-5f72-8016-2511ebe6300a-1.jpg",
+      "evidence/7a63f10a-d7a4-5f72-8016-2511ebe6300a-2.jpg"
+    ]
+  },
+  {
+    "id": "4ba4a4ca-5176-588a-81a8-c4c5a687596c",
+    "project_type": "soil_carbon",
+    "fields": {
+      "activity_date": "2026-10-01",
+      "practice": "Synthetic Management practice",
+      "area_ha": 20,
+      "sample_reference": "Synthetic Soil sample reference",
+      "sample_depth_cm": 20,
+      "notes": "The measured area_ha was 200, but the numeric field was entered as 20. This discrepancy has not been explained."
+    },
+    "photos": [
+      "evidence/4ba4a4ca-5176-588a-81a8-c4c5a687596c-1.jpg",
+      "evidence/4ba4a4ca-5176-588a-81a8-c4c5a687596c-2.jpg"
+    ]
+  },
+  {
+    "id": "dbd66695-a7f2-5a7a-a847-78ffc31c8129",
+    "project_type": "cookstoves",
+    "fields": {
+      "installation_date": "2026-10-01",
+      "stove_model": "Synthetic Stove model",
+      "stove_count": 20,
+      "household_reference": "Synthetic Household reference",
+      "serial_reference": "Synthetic Serial / inventory reference"
+    },
+    "photos": [
+      "evidence/dbd66695-a7f2-5a7a-a847-78ffc31c8129-1.jpg",
+      "evidence/dbd66695-a7f2-5a7a-a847-78ffc31c8129-2.jpg"
+    ]
+  },
+  {
+    "id": "47d6c1bd-81ac-5a03-9d31-81991d859168",
+    "project_type": "cookstoves",
+    "fields": {
+      "stove_model": "Synthetic Stove model",
+      "stove_count": 20,
+      "household_reference": "Synthetic Household reference",
+      "serial_reference": "Synthetic Serial / inventory reference"
+    },
+    "photos": [
+      "evidence/47d6c1bd-81ac-5a03-9d31-81991d859168-1.jpg",
+      "evidence/47d6c1bd-81ac-5a03-9d31-81991d859168-2.jpg"
+    ]
+  },
+  {
+    "id": "e0f84701-8ee0-51ef-9b29-45a8d115472c",
+    "project_type": "cookstoves",
+    "fields": {
+      "installation_date": "2026-10-01",
+      "stove_model": "Synthetic Stove model",
+      "stove_count": 0,
+      "household_reference": "Synthetic Household reference",
+      "serial_reference": "Synthetic Serial / inventory reference"
+    },
+    "photos": [
+      "evidence/e0f84701-8ee0-51ef-9b29-45a8d115472c-1.jpg",
+      "evidence/e0f84701-8ee0-51ef-9b29-45a8d115472c-2.jpg"
+    ]
+  },
+  {
+    "id": "d4212f85-73d8-5605-bd75-f864509e94f3",
+    "project_type": "cookstoves",
+    "fields": {
+      "installation_date": "2026-10-01",
+      "stove_model": "Synthetic Stove model",
+      "stove_count": 20,
+      "household_reference": "Synthetic Household reference",
+      "serial_reference": "Synthetic Serial / inventory reference"
+    },
+    "photos": [
+      "evidence/d4212f85-73d8-5605-bd75-f864509e94f3-1.jpg",
+      "evidence/d4212f85-73d8-5605-bd75-f864509e94f3-2.jpg"
+    ]
+  },
+  {
+    "id": "6a9416e4-496b-5c73-b655-05ed9aaccedc",
+    "project_type": "cookstoves",
+    "fields": {
+      "installation_date": "2026-10-01",
+      "stove_model": "Synthetic Stove model",
+      "stove_count": 20,
+      "household_reference": "Synthetic Household reference",
+      "serial_reference": "Synthetic Serial / inventory reference"
+    },
+    "photos": [
+      "evidence/6a9416e4-496b-5c73-b655-05ed9aaccedc-1.jpg",
+      "evidence/6a9416e4-496b-5c73-b655-05ed9aaccedc-2.jpg"
+    ]
+  },
+  {
+    "id": "259f818d-29ad-58fa-a648-4ae61311fb75",
+    "project_type": "cookstoves",
+    "fields": {
+      "installation_date": "2026-10-01",
+      "stove_model": "Synthetic Stove model",
+      "stove_count": 20,
+      "household_reference": "Synthetic Household reference",
+      "serial_reference": "Synthetic Serial / inventory reference"
+    },
+    "photos": [
+      "evidence/259f818d-29ad-58fa-a648-4ae61311fb75-1.jpg",
+      "evidence/259f818d-29ad-58fa-a648-4ae61311fb75-2.jpg"
+    ]
+  },
+  {
+    "id": "e52830e9-6630-5f6b-b28c-b5b34c4237dd",
+    "project_type": "cookstoves",
+    "fields": {
+      "installation_date": "2026-10-01",
+      "stove_model": "Synthetic Stove model",
+      "stove_count": 20,
+      "household_reference": "Synthetic Household reference",
+      "serial_reference": "Synthetic Serial / inventory reference"
+    },
+    "photos": [
+      "evidence/e52830e9-6630-5f6b-b28c-b5b34c4237dd-1.jpg",
+      "evidence/e52830e9-6630-5f6b-b28c-b5b34c4237dd-2.jpg"
+    ]
+  },
+  {
+    "id": "5de054b9-9474-53bf-a30c-a58e12b25c16",
+    "project_type": "cookstoves",
+    "fields": {
+      "installation_date": "2026-10-01",
+      "stove_model": "Synthetic Stove model",
+      "stove_count": 20,
+      "household_reference": "Synthetic Household reference",
+      "serial_reference": "Synthetic Serial / inventory reference"
+    },
+    "photos": [
+      "evidence/5de054b9-9474-53bf-a30c-a58e12b25c16-1.jpg",
+      "evidence/5de054b9-9474-53bf-a30c-a58e12b25c16-2.jpg"
+    ]
+  },
+  {
+    "id": "51bf0bcb-d8e9-5907-8396-53af7c69b75f",
+    "project_type": "cookstoves",
+    "fields": {
+      "installation_date": "2026-10-01",
+      "stove_model": "Synthetic Stove model",
+      "stove_count": 20,
+      "household_reference": "Synthetic Household reference",
+      "serial_reference": "Synthetic Serial / inventory reference"
+    },
+    "photos": [
+      "evidence/51bf0bcb-d8e9-5907-8396-53af7c69b75f-1.jpg",
+      "evidence/51bf0bcb-d8e9-5907-8396-53af7c69b75f-2.jpg"
+    ]
+  },
+  {
+    "id": "190b053f-f5a4-5bc9-b6e0-66f5507983c7",
+    "project_type": "cookstoves",
+    "fields": {
+      "installation_date": "2026-10-01",
+      "stove_model": "Synthetic Stove model",
+      "stove_count": 20,
+      "household_reference": "Synthetic Household reference",
+      "serial_reference": "Synthetic Serial / inventory reference",
+      "notes": "The measured stove_count was 200, but the numeric field was entered as 20. This discrepancy has not been explained."
+    },
+    "photos": [
+      "evidence/190b053f-f5a4-5bc9-b6e0-66f5507983c7-1.jpg",
+      "evidence/190b053f-f5a4-5bc9-b6e0-66f5507983c7-2.jpg"
+    ]
+  }
+]
