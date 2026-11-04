@@ -84,6 +84,31 @@ add those objects and their manifests to the backup/restore procedure.
 
 ## Verify before inviting participants
 
+Use `/health` for process liveness and `/ready` for database/schema readiness.
+The Compose app health check uses `/ready`. Configure the hosting service's
+health check to use the same path; readiness returns 503 if required tables are
+unavailable. A health check alone does not configure external uptime alerts.
+
+Responses include an `X-Request-ID`. Unexpected errors return that reference;
+server logs record the ID, exception type and source locations without exception
+messages, SQL parameters, submitted evidence or reset-link paths. Match the
+reference to the hosting logs when investigating a failure.
+
+For a configured cloud PostgreSQL database such as Neon, run from the repository
+root with Docker available:
+
+```bash
+backend/.venv/bin/python deployment/cloud_backup.py --env-file backend/.env --output backups/cloud.dump --restore-check
+```
+
+This reads the configured database without modifying it, uses a matching
+PostgreSQL client image, creates a private archive without overwriting an existing
+file, and restores into a disposable container with no published ports. The
+rehearsal excludes source ownership/ACLs and verifies report/photo counts and photo
+hashes; production role/permission restoration needs its own plan. The disposable
+container is removed. A failed check must not be treated as a verified backup.
+Keep an encrypted off-device copy and define retention/recovery targets separately.
+
 - Run the automated suite and the physical-phone checklist on the HTTPS address.
 - Send one invitation/password reset to a controlled inbox and open it on a phone.
 - Confirm secure cookies, correct public evidence links, and unauthorized access

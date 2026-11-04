@@ -58,6 +58,7 @@ def test_advisory_flags_provenance_and_idempotent_retry(client,monkeypatch):
     assert event['action']=='ai_review_completed' and event['details']['ai_review']['flags_added']==1
     assert 'input_image' not in [part['type'] for part in calls[0][1]]
     metadata=json.loads(calls[0][1][0]['text'])
+    assert event['details']['ai_review']['criteria']==metadata['review_rubric']
     assert 'submitted_by_name' not in metadata and 'email' not in metadata
     retry=client.post(f'/activities/{aid}/ai-review',json=request,headers=headers)
     assert retry.status_code==200 and retry.json['run']['id']==run['id'] and len(calls)==1

@@ -42,7 +42,10 @@ function render(rows) {
     const row = document.createElement('tr');
     for (const value of [activity.data.production_date || activity.data.planting_date || activity.data.activity_date || activity.data.installation_date || '—', activity.site_name, activity.submitted_by_name,
       activity.data.feedstock || activity.data.species || activity.data.practice || activity.data.stove_model || '—', activity.data.quantity_kg != null ? `${activity.data.quantity_kg} kg` : activity.data.tree_count != null ? `${activity.data.tree_count} trees` : activity.data.stove_count != null ? `${activity.data.stove_count} stoves` : `${activity.data.area_ha ?? '—'} ha`, statusLabel(activity.status)]) {
-      const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
+      const cell = document.createElement('td'); cell.textContent = value;
+      if (row.children.length < 5) cell.translate = false;
+      if (row.children.length === 2) { const link=document.createElement('a');link.href='/people?person='+encodeURIComponent(activity.submitted_by);link.textContent=value;cell.replaceChildren(link); }
+      row.append(cell);
     }
     const cell = document.createElement('td');
     const button = document.createElement('button'); button.type = 'button'; button.className = 'secondary'; button.textContent = 'View';
@@ -75,6 +78,7 @@ async function loadRecords() {
 }
 async function loadProject() {
   $('project').disabled = true; $('refresh').disabled = true;
+  for(const input of $('project-settings').querySelectorAll('input,select,textarea,button'))input.disabled=true;
   projectSites = [];
   $('site').replaceChildren(new Option('All sites', ''));
   try {
@@ -88,7 +92,7 @@ async function loadProject() {
     renderFieldEditor();
     await loadRecords();
   } catch (error) { message(error.message, 'error'); }
-  finally { $('project').disabled = false; $('refresh').disabled = false; }
+  finally { $('project').disabled = false; $('refresh').disabled = false; for(const input of $('project-settings').querySelectorAll('input,select,textarea,button'))input.disabled=false; }
 }
 $('project').addEventListener('change', loadProject);
 $('site').addEventListener('change', loadRecords);
@@ -99,7 +103,11 @@ $('close-detail').addEventListener('click', () => $('detail').close());
   try {
     projects = await api('/projects');
     $('project').replaceChildren(...projects.map(project => new Option(project.name, project.id)));
+    const requested = new URL(location.href).searchParams.get('report');
+    let requestedReport;
+    if (requested) { requestedReport = await api(`/activities/${encodeURIComponent(requested)}`); $('project').value = requestedReport.project_id; }
     await loadProject();
+    if (requestedReport) showDetail(requestedReport);
   } catch (error) { message(error.message, 'error'); }
 })();
 
@@ -126,6 +134,9 @@ function addField(field = {key: '', label: '', kind: 'text', required: true}) {
 function renderFieldEditor() {
   $('field-editor').replaceChildren();
   const project = projects.find(p => p.id === $('project').value);
+  const rubric=project?.evidence_config.ai_review||{};
+  $('ai-guidance').value=rubric.guidance||'';
+  for(const input of $('ai-criteria-form').querySelectorAll('input[name=check]'))input.checked=(rubric.checks||['completeness','consistency','quantities','dates','photo_support']).includes(input.value);
   $('max-photo-age').value=project?.evidence_config.max_photo_age_days ?? 365;
   for (const f of project?.requirements.fields || []) addField({...f, required: project.requirements.required_fields.includes(f.key)});
 }
@@ -308,4 +319,15 @@ $('create-site-form').addEventListener('submit',async event=>{
   const button=event.submitter;button.disabled=true;
   try{await api(`/projects/${project}/sites`,'POST',{name});$('new-site-name').value='';await loadProject();message('Site created. Select it in site settings and pin its location.','success');}
   catch(error){message(error.message,'error');}finally{button.disabled=false;}
+});
+
+$('project-settings').addEventListener('toggle',()=>{if($('project-settings').open&&siteMap)requestAnimationFrame(()=>siteMap.invalidateSize());});
+$('ai-criteria-form').addEventListener('submit',async event=>{
+  event.preventDefault();const project=projects.find(p=>p.id===$('project').value);if(!project)return;
+  const button=event.submitter;button.disabled=true;
+  try{
+    const ai_review={checks:[...event.currentTarget.querySelectorAll('input[name=check]:checked')].map(input=>input.value),guidance:$('ai-guidance').value.trim()};
+    const updated=await api(`/projects/${project.id}/configuration`,'PATCH',{...project.evidence_config,ai_review});
+    projects=projects.map(p=>p.id===updated.id?updated:p);$('ai-criteria-message').textContent='AI review criteria saved.';
+  }catch(error){$('ai-criteria-message').textContent=error.message;}finally{button.disabled=false;}
 });

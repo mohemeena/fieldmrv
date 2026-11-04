@@ -1,12 +1,13 @@
-import json, tempfile, uuid, os
+import json, tempfile, uuid, os, hashlib
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from app import create_app
 from app.extensions import db
-from app.models import User, Project, Site
+from app.models import User, Project, Site, PasswordReset, Invitation
 from test_api import geotagged_photo
 folder=Path(tempfile.mkdtemp(prefix='fieldmrv-mobile-'))
 artifacts=Path(os.getenv('FIELD_MRV_TEST_DIR','/tmp/fieldmrv-browser')); artifacts.mkdir(parents=True,exist_ok=True)
-app=create_app({'SQLALCHEMY_DATABASE_URI':'sqlite:///'+str(folder/'ui.sqlite'),'SECRET_KEY':'isolated-test-session','AUTH_RATE_LIMIT_ENABLED':False,'PUBLIC_BASE_URL':'http://127.0.0.1:5063', 'INVITATION_MAIL_SENDER':lambda *_:None})
+app=create_app({'SQLALCHEMY_DATABASE_URI':'sqlite:///'+str(folder/'ui.sqlite'),'SECRET_KEY':'isolated-test-session','AUTH_RATE_LIMIT_ENABLED':False,'PUBLIC_BASE_URL':'http://127.0.0.1:5063', 'INVITATION_MAIL_SENDER':lambda *_:None, 'MAIL_SENDER':lambda *_:None})
 # Only this isolated synthetic fixture can replace the provider; never production.
 if os.getenv('FIELD_MRV_MOCK_AI', 'false').lower() == 'true':
     from app import ai_reviewer
@@ -27,7 +28,13 @@ with app.app_context():
     aid=str(uuid.uuid4()); r=c.put('/activities/'+aid,json=body,headers={'X-CSRF-Token':'test'}); assert r.status_code==201,r.json
     with c.session_transaction() as session: session['user_id']=str(manager.id); session['csrf_token']='test'
     r=c.patch('/activities/'+aid+'/review',json={'revision':0,'status':'rejected','note':'Please update the production quantity and replace the first photo.'},headers={'X-CSRF-Token':'test'}); assert r.status_code==200,r.json
-    (artifacts/'fixture.json').write_text(json.dumps({'activity':aid,'project':str(project.id),'site':str(site.id)}))
+    # Synthetic-only links let browser checks inspect both account forms without mail.
+    reset_token='synthetic-ui-reset';invite_token='synthetic-ui-invitation'
+    admin=db.session.query(User).filter_by(username='admin1').one()
+    db.session.add(PasswordReset(user_id=worker.id,token_hash=hashlib.sha256(reset_token.encode()).hexdigest(),expires_at=datetime.now(timezone.utc)+timedelta(hours=1)))
+    db.session.add(Invitation(email='synthetic-ui@example.test',role='field_worker',project_ids=[str(project.id)],created_by=admin.id,token_hash=hashlib.sha256(invite_token.encode()).hexdigest(),expires_at=datetime.now(timezone.utc)+timedelta(days=1)))
+    db.session.commit()
+    (artifacts/'fixture.json').write_text(json.dumps({'activity':aid,'project':str(project.id),'site':str(site.id),'reset_path':'/reset-password/'+reset_token,'signup_path':'/signup/'+invite_token}))
     import base64
     for name,color in [('red.jpg','red'),('green.JPG','green'),('blue.jpeg','blue')]:
         (artifacts/name).write_bytes(base64.b64decode(geotagged_photo('production',color=color)['base64']))

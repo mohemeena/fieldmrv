@@ -17,10 +17,10 @@ const dir=process.env.FIELD_MRV_TEST_DIR || '/tmp/fieldmrv-browser',fixture=JSON
    }
    await p.getByRole('button',{name:'Save to queue & start next report',exact:true}).click();
   }
-  await fill(31,'large.jpg');await p.getByText('1 reports waiting on this device',{exact:true}).waitFor();
-  await fill(32,'green.JPG');await p.getByText('2 reports waiting on this device',{exact:true}).waitFor();
+  await fill(31,'large.jpg');await p.locator('#queue-count').getByText('1 reports waiting on this device',{exact:true}).waitFor();
+  await fill(32,'green.JPG');await p.locator('#queue-count').getByText('2 reports waiting on this device',{exact:true}).waitFor();
   const ids=await p.locator('#report-queue .photo-item').evaluateAll(rows=>rows.map(row=>row.dataset.reportId));assert.equal(new Set(ids).size,2);
-  await p.reload();await p.getByText('2 reports waiting on this device',{exact:true}).waitFor();
+  await p.reload();await p.locator('#queue-count').getByText('2 reports waiting on this device',{exact:true}).waitFor();
   let interrupted=false,firstUpload=null;const offsets=[];
   await p.route('**/uploads/*/chunks?offset=*',async route=>{
    const url=new URL(route.request().url());const id=url.pathname.split('/')[2],offset=Number(url.searchParams.get('offset'));

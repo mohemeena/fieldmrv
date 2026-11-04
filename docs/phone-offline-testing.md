@@ -1,5 +1,15 @@
 # Test on a disconnected phone
 
+Before disconnecting, choose the assigned project and site and wait for **Ready
+for offline collection**. Verify the app-files, project/site and device-saving
+checks, last account sync, and waiting-report count. Reopen offline and confirm
+these checks still pass. If readiness is incomplete, follow its explanation
+while connected; do not clear storage containing unconfirmed reports.
+
+On **My past reports**, check **Reports needing changes** across projects. Verify
+manager instructions and the **Start correction** link. A superseded original
+must disappear from this list without deleting its historical report.
+
 Also test the new queue and upload recovery on both physical platforms:
 
 1. Save two distinct reports using **Save to queue & start next** while offline.

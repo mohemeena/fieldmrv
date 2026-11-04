@@ -6,18 +6,19 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="user-id" content="{{ user.id }}">
   <title>FieldMRV · Record activity</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='field.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='field-v11.css') }}">
   <script defer src="{{ url_for('static', filename='field.js') }}"></script>
-</head>
+<script defer src="/static/languages.js?v=10"></script><script defer src="/static/offline-status.js"></script></head>
 <body>
-  <header><a href="/" class="brand">Field<span>MRV</span></a><div class="account"><span>{{ user.username }} · Farmer</span><form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary" type="submit">Sign out</button></form></div></header>
+  <header><a href="/" class="brand">Field<span>MRV</span></a><div class="account"><span><span translate="no" dir="auto">{{ user.username }}</span> · <span>Farmer</span></span><form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary" type="submit">Sign out</button></form></div></header>
   <main>
     <p class="eyebrow">FIELD EVIDENCE</p>
-    <h1>Record your work.</h1><p><a href="/field/reports">View my past reports</a> (online)</p>
+    <h1>Record your work.</h1><p><a href="/field/reports">View my past reports</a> · <a href="/field/reports#needs-corrections">Reports needing changes</a> (online)</p>
     <p class="intro">Capture project evidence in the field. Your draft saves on this device and automatically syncs to your account when connected.</p>
     <p id="message" role="status" aria-live="polite">Loading your assigned projects…</p>
     <p id="sync-status" role="status" aria-live="polite">Loading your saved draft…</p>
-    <div id="draft-conflict" class="card" hidden><p>Your account has a newer draft. Your device copy is preserved until you choose.</p><button id="use-server-draft" type="button" class="secondary">Use account draft</button> <button id="keep-device-draft" type="button">Keep this device's draft</button></div>
+    <div id="draft-conflict" class="card" hidden><p>Your account has a newer draft. Your device copy is preserved until you choose.</p><div class="button-row"><button id="use-server-draft" type="button" class="secondary">Use account draft</button> <button id="keep-device-draft" type="button">Keep this device's draft</button></div></div>
+    <section class="card offline-readiness" id="offline-readiness" data-ready="false"><div class="readiness-heading"><h2 id="offline-ready-title">Checking offline access…</h2><button type="button" id="check-offline" class="secondary">Check again</button></div><ul class="readiness-checks"><li id="offline-shell">Checking app files…</li><li id="offline-catalog">Checking project data…</li><li id="offline-storage">Checking device storage…</li></ul><p id="offline-pending">0 reports waiting on this device</p><p><span>Last account sync</span>: <time id="offline-last-sync">Not synced yet</time></p><p id="offline-sync-warning" role="status"></p><small><span>Offline access uses this browser and device.</span> <strong>Keep a backup before clearing browser storage.</strong> <span>Clearing browser storage can remove unsent reports.</span> <span>Profiles and reviews require internet.</span></small></section>
     <form id="activity-form">
       <fieldset id="fields" disabled>
         <section class="card">
@@ -41,7 +42,7 @@
         <section class="card"><h2>Photo evidence</h2><p id="evidence-help"></p><div id="photo-fields"></div><p>JPG/JPEG, PNG, or WebP; up to 10 MB per photo. Choose distinct photos for each category.</p></section>
         <p class="hint">Submitting locks this record until confirmation. Drafts and photos save on this device and sync when connected.</p>
         <details><summary>Optional file backup</summary><label>Restore exported backup<input id="import-backup" type="file" accept="application/json,.json"></label><button type="button" id="export-backup" class="secondary">Export backup</button></details>
-        <button id="queue-report" type="button" class="secondary">Save to queue & start next report</button><button id="clear-draft" type="button" class="secondary">Clear saved draft</button><div class="actions"><button type="button" id="save-draft" class="secondary">Save draft</button><button type="submit" id="submit">Submit activity →</button></div>
+        <div class="button-row"><button id="queue-report" type="button" class="secondary">Save to queue & start next report</button><button id="clear-draft" type="button" class="secondary">Clear saved draft</button></div><div class="actions"><button type="button" id="save-draft" class="secondary">Save draft</button><button type="submit" id="submit">Submit activity →</button></div>
       </fieldset>
     </form>
     <section class="card"><h2>Reports waiting to sync</h2><p id="queue-count">0 reports waiting on this device</p><p>Queued reports stay on this device until confirmed by the server. Keep a file backup before clearing browser storage.</p><button id="sync-queue" type="button" class="secondary">Sync queued reports</button><p id="queue-progress" role="status"></p><div id="report-queue"></div></section>

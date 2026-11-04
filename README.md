@@ -2,6 +2,15 @@
 
 Evidence collection and a manager dashboard for small climate projects.
 
+The interface now includes nine language choices, role-aware people profiles,
+recent report summaries and configurable advisory AI review criteria. See the
+[language, profile and review guide](docs/languages-profiles-review.md) for setup,
+access rules, test results and localization limits.
+
+The [latest follow-up results](docs/followup-results-2026-11-02.md) cover offline
+readiness, correction requests, error monitoring, cloud backup restoration and
+the remaining real-device, localization and deployment work.
+
 ## Run locally
 
 ```bash

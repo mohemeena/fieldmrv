@@ -1,0 +1,422 @@
+[
+  {
+    "size": "desktop",
+    "page": "login",
+    "overflow": false,
+    "control_count": 4,
+    "problems": []
+  },
+  {
+    "size": "desktop",
+    "page": "recovery",
+    "overflow": false,
+    "control_count": 3,
+    "problems": []
+  },
+  {
+    "size": "desktop",
+    "page": "reset-password",
+    "overflow": false,
+    "control_count": 4,
+    "problems": []
+  },
+  {
+    "size": "desktop",
+    "page": "signup",
+    "overflow": false,
+    "control_count": 5,
+    "problems": []
+  },
+  {
+    "size": "desktop",
+    "page": "farmer",
+    "overflow": false,
+    "control_count": 21,
+    "problems": []
+  },
+  {
+    "size": "desktop",
+    "page": "farmer-photo",
+    "overflow": false,
+    "control_count": 23,
+    "problems": []
+  },
+  {
+    "size": "desktop",
+    "page": "farmer-backup",
+    "overflow": false,
+    "control_count": 25,
+    "problems": []
+  },
+  {
+    "size": "desktop",
+    "page": "history",
+    "overflow": false,
+    "control_count": 39,
+    "problems": []
+  },
+  {
+    "size": "desktop",
+    "page": "profile",
+    "overflow": false,
+    "control_count": 5,
+    "problems": []
+  },
+  {
+    "size": "desktop",
+    "page": "manager",
+    "overflow": false,
+    "control_count": 13,
+    "problems": []
+  },
+  {
+    "size": "desktop",
+    "page": "manager-settings",
+    "overflow": false,
+    "control_count": 66,
+    "problems": []
+  },
+  {
+    "size": "desktop",
+    "page": "review-dialog",
+    "overflow": false,
+    "control_count": 8,
+    "problems": []
+  },
+  {
+    "size": "desktop",
+    "page": "manager-urdu",
+    "overflow": false,
+    "control_count": 66,
+    "problems": []
+  },
+  {
+    "size": "desktop",
+    "page": "admin",
+    "overflow": false,
+    "control_count": 26,
+    "problems": []
+  },
+  {
+    "size": "desktop",
+    "page": "admin-urdu",
+    "overflow": false,
+    "control_count": 26,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "login",
+    "overflow": false,
+    "control_count": 4,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "recovery",
+    "overflow": false,
+    "control_count": 3,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "reset-password",
+    "overflow": false,
+    "control_count": 4,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "signup",
+    "overflow": false,
+    "control_count": 5,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "farmer",
+    "overflow": false,
+    "control_count": 21,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "farmer-photo",
+    "overflow": false,
+    "control_count": 23,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "farmer-backup",
+    "overflow": false,
+    "control_count": 25,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "history",
+    "overflow": false,
+    "control_count": 39,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "profile",
+    "overflow": false,
+    "control_count": 5,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "manager",
+    "overflow": false,
+    "control_count": 8,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "manager-settings",
+    "overflow": false,
+    "control_count": 61,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "review-dialog",
+    "overflow": false,
+    "control_count": 9,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "manager-urdu",
+    "overflow": false,
+    "control_count": 66,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "admin",
+    "overflow": false,
+    "control_count": 23,
+    "problems": []
+  },
+  {
+    "size": "tablet",
+    "page": "admin-urdu",
+    "overflow": false,
+    "control_count": 23,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "login",
+    "overflow": false,
+    "control_count": 4,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "recovery",
+    "overflow": false,
+    "control_count": 3,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "reset-password",
+    "overflow": false,
+    "control_count": 4,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "signup",
+    "overflow": false,
+    "control_count": 5,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "farmer",
+    "overflow": false,
+    "control_count": 21,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "farmer-photo",
+    "overflow": false,
+    "control_count": 23,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "farmer-backup",
+    "overflow": false,
+    "control_count": 25,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "history",
+    "overflow": false,
+    "control_count": 39,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "profile",
+    "overflow": false,
+    "control_count": 5,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "manager",
+    "overflow": false,
+    "control_count": 8,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "manager-settings",
+    "overflow": false,
+    "control_count": 61,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "review-dialog",
+    "overflow": false,
+    "control_count": 6,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "manager-urdu",
+    "overflow": false,
+    "control_count": 61,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "admin",
+    "overflow": false,
+    "control_count": 21,
+    "problems": []
+  },
+  {
+    "size": "phone",
+    "page": "admin-urdu",
+    "overflow": false,
+    "control_count": 21,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "login",
+    "overflow": false,
+    "control_count": 4,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "recovery",
+    "overflow": false,
+    "control_count": 3,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "reset-password",
+    "overflow": false,
+    "control_count": 4,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "signup",
+    "overflow": false,
+    "control_count": 5,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "farmer",
+    "overflow": false,
+    "control_count": 21,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "farmer-photo",
+    "overflow": false,
+    "control_count": 23,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "farmer-backup",
+    "overflow": false,
+    "control_count": 25,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "history",
+    "overflow": false,
+    "control_count": 39,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "profile",
+    "overflow": false,
+    "control_count": 5,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "manager",
+    "overflow": false,
+    "control_count": 8,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "manager-settings",
+    "overflow": false,
+    "control_count": 61,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "review-dialog",
+    "overflow": false,
+    "control_count": 5,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "manager-urdu",
+    "overflow": false,
+    "control_count": 61,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "admin",
+    "overflow": false,
+    "control_count": 21,
+    "problems": []
+  },
+  {
+    "size": "small-phone",
+    "page": "admin-urdu",
+    "overflow": false,
+    "control_count": 21,
+    "problems": []
+  }
+]

@@ -1,6 +1,11 @@
 {
   "name": "fieldmrv-browser-tests",
   "private": true,
-  "scripts": {"test": "node mobile.cjs && node manager.cjs && node offline.cjs && node queue.cjs && node pilot-settings.cjs"},
-  "devDependencies": {"playwright": "1.64.1"}
+  "scripts": {
+    "test": "node mobile.cjs && node manager.cjs && node offline.cjs && node queue.cjs && node pilot-settings.cjs && node profiles-languages.cjs && node readiness-corrections.cjs && node manager-language.cjs",
+    "test:layout": "node layout.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  }
 }

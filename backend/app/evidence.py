@@ -41,8 +41,17 @@ def requirements(project):
 def validate_config(project_type, config):
     if project_type not in TEMPLATES:
         abort(400, description='Choose biochar, forestry, soil_carbon, or cookstoves.')
-    if not isinstance(config, dict) or set(config) - {'min_photos', 'required_fields', 'fields', 'field_rules', 'max_photo_age_days'}:
+    if not isinstance(config, dict) or set(config) - {'min_photos', 'required_fields', 'fields', 'field_rules', 'max_photo_age_days', 'ai_review'}:
         abort(400, description='evidence_config accepts min_photos, required_fields, and fields only.')
+    rubric = config.get('ai_review', {})
+    checks = {'completeness', 'consistency', 'quantities', 'dates', 'photo_support'}
+    if (not isinstance(rubric, dict) or set(rubric) - {'checks', 'guidance'}
+        or not isinstance(rubric.get('checks', []), list)
+        or len(rubric.get('checks', [])) > len(checks)
+        or any(not isinstance(c, str) or c not in checks for c in rubric.get('checks', []))
+        or len(set(rubric.get('checks', []))) != len(rubric.get('checks', []))
+        or not isinstance(rubric.get('guidance', ''), str) or len(rubric.get('guidance', '')) > 2000):
+        abort(400, description='AI review needs supported, unique checks and guidance of at most 2000 characters.')
     if type(config.get('min_photos', 0)) is not int or not 0 <= config.get('min_photos', 0) <= 8:
         abort(400, description='min_photos must be an integer from 0 to 8.')
     custom = config.get('fields')

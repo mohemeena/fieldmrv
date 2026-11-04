@@ -112,18 +112,22 @@ test('prevents restoring another account backup', async () => {
 });
 
 test('service worker serves a neutral offline shell without caching authenticated pages or APIs', async () => {
-  const handlers = {}, fetched = [], cached = [];
+  const handlers = {}, fetched = [], cached = [], removed = [];
   const context = vm.createContext({
     self: {location: {origin: 'https://field.example'}, addEventListener: (name, fn) => { handlers[name] = fn; }, skipWaiting() {}, clients: {claim() {}}},
-    caches: {open: async () => ({addAll: async urls => cached.push(...urls)}), match: async url => ({shell: url})},
+    caches: {open: async name => ({addAll: async urls => cached.push(...urls), match: async url => ({shell:url,cache:name})}),
+      keys:async()=>['fieldmrv-shell-v8','fieldmrv-shell-v11','unrelated-cache'],delete:async name=>removed.push(name)},
     fetch: async request => { fetched.push(request); throw new Error('Offline'); }, URL
   });
   vm.runInContext(fs.readFileSync('backend/app/static/sw.js', 'utf8'), context);
   let install; handlers.install({waitUntil: promise => { install = promise; }}); await install;
   assert.ok(cached.includes('/static/offline.html'));
   assert.ok(!cached.includes('/field'));
+  let activate;handlers.activate({waitUntil:promise=>{activate=promise;}});await activate;
+  assert.deepEqual(removed,['fieldmrv-shell-v8']);
   let fallback; handlers.fetch({request: {url: 'https://field.example/field', method: 'GET', mode: 'navigate'}, respondWith: promise => { fallback = promise; }});
-  assert.equal((await fallback).shell, '/static/offline.html');
+  const offline=await fallback;assert.equal(offline.shell, '/static/offline.html');
+  assert.equal(offline.cache,'fieldmrv-shell-v11');
   let intercepted = false;
   handlers.fetch({request: {url: 'https://field.example/auth/me', method: 'GET'}, respondWith: () => { intercepted = true; }});
   handlers.fetch({request: {url: 'https://field.example/activities/id', method: 'PUT'}, respondWith: () => { intercepted = true; }});

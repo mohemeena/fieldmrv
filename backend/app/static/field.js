@@ -17,19 +17,24 @@ async function storage(mode, value) {
   });
 }
 function message(text, kind = '') { $('message').textContent = text; $('message').dataset.kind = kind; }
-let initialized = false, syncTimer = null, syncFlight = null, conflict = null, syncFailure = null;
+let initialized = false, syncTimer = null, syncFlight = null, conflict = null, syncFailure = null, deviceSaveHealthy = false;
+window.fieldMRVOfflineState = () => ({initialized, storage_ok:deviceSaveHealthy,
+  catalog_ok:!!draft.projects.find(p=>p.id===$('project').value)&&!!draft.sites[$('project').value]?.some(s=>s.id===$('site').value),
+  pending_count:(draft.queue||[]).length+(draft.pending?1:0), last_sync:syncMeta().last_synced_at||null,
+  conflict:!!conflict, dirty:!!syncMeta().dirty});
 function syncMeta() { return draft._sync ||= {revision: 0, dirty: false, generation: 0, mutation: null}; }
 function syncStatus(text) { $('sync-status').textContent = text; }
 async function saveDraft(changed = true) {
   if (changed) { const meta = syncMeta(); meta.dirty = true; meta.generation++; }
   try {
     await storage('readwrite', draft);
+    deviceSaveHealthy = true;
     if (changed && initialized) {
       syncStatus('Saved on this device · waiting to save to your account');
       clearTimeout(syncTimer); syncTimer = setTimeout(() => syncDraft(), 1000);
     }
     return true;
-  } catch { message('Device storage failed. Export a backup before closing this page.', 'error'); return false; }
+  } catch { deviceSaveHealthy = false; message('Device storage failed. Export a backup before closing this page.', 'error'); return false; }
 }
 function payload() {
   const result = JSON.parse(JSON.stringify({fields: draft.fields, locationData: draft.locationData, photos: draft.photos, pending: draft.pending, ...(draft.record_id ? {record_id: draft.record_id} : {})}));
@@ -46,7 +51,7 @@ function applyRemote(remote) {
   if (remote.draft?.pending) remote.draft.pending.body.photos = Object.values(remote.draft.photos).flat();
   draft = {...(remote.draft || {fields: {}, locationData: {}, photos: {}, pending: null}), ...catalog,
     record_id: remote.draft?.record_id || crypto.randomUUID?.(),
-    _sync: {revision: remote.revision, dirty: false, generation: 0, mutation: null}};
+    _sync: {revision: remote.revision, dirty: false, generation: 0, mutation: null, last_synced_at:new Date().toISOString()}};
 }
 async function syncDraft() {
   if (!initialized || conflict || queueFlight || busy && draft.pending && resumableSupported) return false;
@@ -67,6 +72,7 @@ async function syncDraft() {
         const remote = await api('/draft', {method: 'PUT', headers: {'Content-Type': 'application/json', 'X-CSRF-Token': me.csrf_token},
           body: JSON.stringify({revision: sent.revision, mutation_id: sent.id, draft: sent.draft})});
         meta.revision = remote.revision; meta.mutation = null; meta.dirty = meta.generation !== sent.generation;
+        meta.last_synced_at = new Date().toISOString();
         if (!await saveDraft(false)) return false;
       }
       syncStatus('Saved to your account · available on your other devices'); return true;
@@ -352,6 +358,7 @@ setInterval(() => { if (initialized && !busy) { if (syncMeta().dirty) syncDraft(
     }
     await loadCorrection();
     render();
+    await saveDraft(false);
     if (draft.queue.length) flushQueue();
     if ('serviceWorker' in navigator) await navigator.serviceWorker.register('/sw.js');
     if (!new URL(window.location?.href || 'http://localhost/field').searchParams.has('correct')) message(draft.pending ? 'Saved submission awaits confirmation. Retry when connected.' : 'Ready. Drafts save automatically on this device and sync to your account.');

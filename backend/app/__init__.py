@@ -18,6 +18,13 @@ def create_app(config=None):
     if config:
         app.config.update(config)
 
+    # Hosted providers commonly supply a generic PostgreSQL URL. Select the
+    # psycopg 3 driver installed by this application's requirements explicitly.
+    from sqlalchemy.engine import make_url
+    database_url = make_url(app.config['SQLALCHEMY_DATABASE_URI'])
+    if database_url.drivername in ('postgres', 'postgresql'):
+        app.config['SQLALCHEMY_DATABASE_URI'] = database_url.set(drivername='postgresql+psycopg')
+
     app.config['AUTH_RATE_LIMIT_ENABLED']=os.getenv('AUTH_RATE_LIMIT_ENABLED','true').lower()=='true' if not config or 'AUTH_RATE_LIMIT_ENABLED' not in config else config['AUTH_RATE_LIMIT_ENABLED']
     app.config['SESSION_COOKIE_SECURE']=os.getenv('SESSION_COOKIE_SECURE','false').lower()=='true' if not config or 'SESSION_COOKIE_SECURE' not in config else config['SESSION_COOKIE_SECURE']
     if os.getenv('PRODUCTION','false').lower()=='true' and (not configured_secret or configured_secret in ('dev','change-me') or configured_secret.startswith('replace-') or len(configured_secret)<32):
@@ -43,9 +50,14 @@ def create_app(config=None):
         return response
     db.init_app(app)
     migrate.init_app(app, db)
+    from .operations import bp as operations_bp, configure_monitoring
+    configure_monitoring(app)
+    app.register_blueprint(operations_bp)
 
     from .exports import bp as exports_bp
     app.register_blueprint(exports_bp)
+    from .profiles import bp as profiles_bp
+    app.register_blueprint(profiles_bp)
     from .ai_reviewer import bp as ai_bp
     app.register_blueprint(ai_bp)
     from .uploads import bp as uploads_bp

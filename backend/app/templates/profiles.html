@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}"><title>People & profiles · FieldMRV</title><link rel="stylesheet" href="/static/field-v11.css"><script defer src="/static/languages.js?v=10"></script><script defer src="/static/profiles.js"></script></head>
+<body><header><a href="/" class="brand">Field<span>MRV</span></a><a href="/">Dashboard</a></header>
+<main class="manager-main"><p class="eyebrow">PEOPLE</p><h1>People & profiles</h1><p class="intro">Projects, recent reports and review feedback in one place.</p>
+<section class="card"><div class="grid"><label>Person<select id="person"></select></label><label>Activity period<select id="period"><option value="7">Past week</option><option value="30">Past 30 days</option><option value="all">All time</option></select></label></div></section>
+<p id="profile-message" role="status" aria-live="polite"></p><section class="card"><h2 id="profile-name" translate="no"></h2><p id="profile-role"></p><p id="profile-email" translate="no"></p>
+<details id="profile-edit" hidden><summary>Edit profile</summary><form id="profile-edit-form"><label>Full name<input id="full-name" maxlength="200" required translate="no"></label><button type="submit">Save profile</button></form></details></section>
+<div class="stats"><section class="card"><small>Reports submitted this week</small><strong id="weekly-count">—</strong></section><section class="card"><small>Awaiting corrections</small><strong id="returned-count">—</strong></section></div>
+<section class="card"><h2>Assigned projects</h2><ul id="profile-projects" translate="no"></ul></section>
+<section class="card"><h2>Reports & feedback</h2><p>Includes reports submitted or updated during the selected period.</p><div class="table-wrap"><table class="profile-table"><thead><tr><th>Project</th><th>Site</th><th>Submitted by</th><th>Status</th><th>Last action by</th><th>Review notes</th><th>Details</th></tr></thead><tbody id="profile-reports"></tbody></table></div><p id="profile-empty" hidden>No reports in this period.</p><p id="profile-limit" hidden>Showing the latest 100 reports. Choose a shorter period to narrow the list.</p></section>
+</main></body></html>

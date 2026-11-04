@@ -16,7 +16,7 @@ async function load() {
     if (ticket !== sequence) return;
     for (const a of rows) {
       const article = document.createElement('section'); article.className = 'card';
-      const heading = document.createElement('h2'); heading.textContent = `${a.site_name} · ${statusLabel(a.status)}`; article.append(heading);
+      const heading = document.createElement('h2'),site=document.createElement('span'),state=document.createElement('span');site.translate=false;site.textContent=a.site_name+' · ';state.textContent=statusLabel(a.status);heading.append(site,state);article.append(heading);
       const details = document.createElement('dl');
       const values = {'Report ID': a.id, 'Submitted': a.received_at, 'Review delegate': a.reviewer_name || 'Unassigned', 'Review notes': a.review_note || 'No review notes', ...a.data};
       for (const [key, value] of Object.entries(values)) {
@@ -54,15 +54,36 @@ async function load() {
     $('message').textContent = rows.length ? `${rows.length} reports` : 'You have not submitted reports for this project.';
   } catch (error) { if (ticket === sequence) $('message').textContent = error.message; }
 }
-$('project').onchange = load; $('refresh').onclick = async()=>{await load();await loadInbox();};
+$('project').onchange = load; $('refresh').onclick = async()=>{await load();await loadInbox();await loadCorrections();};
 (async () => {
   try {
     const projects = await api('/projects'); $('project').append(...projects.map(p => new Option(p.name,p.id)));
     const requested=new URL(window.location.href).searchParams.get('report');
     if(requested){const report=await api(`/activities/${encodeURIComponent(requested)}`);$('project').value=report.project_id;}
-    await load();await loadInbox();
+    await load();await loadInbox();await loadCorrections();
   } catch (error) { $('message').textContent = error.message; }
 })();
+
+async function loadCorrections(){
+  const container=$('corrections-list');if(!container)return;
+  container.replaceChildren();
+  try{
+    const result=await api('/my/corrections');
+    $('corrections-count').textContent=String(result.count);
+    $('corrections-message').textContent=result.count?'Review the instructions below, then submit a linked correction.':'No reports currently need corrections.';
+    for(const report of result.reports){
+      const card=document.createElement('article');card.className='correction-card';
+      const heading=document.createElement('h3');heading.translate=false;heading.textContent=report.project+' · '+report.site;
+      const note=document.createElement('p');note.translate=false;note.textContent=report.note||'No review notes';
+      const actor=document.createElement('p');actor.className='hint';const actorLabel=document.createElement('span'),actorName=document.createElement('span');actorLabel.textContent='Returned by';actorName.translate=false;actorName.textContent=report.returned_by||'Unassigned';actor.append(actorLabel,document.createTextNode(': '),actorName);
+      const actions=document.createElement('p');actions.className='report-actions';
+      const correct=document.createElement('a');correct.href='/field?correct='+encodeURIComponent(report.id);correct.textContent='Start correction';
+      const view=document.createElement('a');view.href='/field/reports?report='+encodeURIComponent(report.id);view.textContent='View report';
+      actions.append(view,correct);card.append(heading,note,actor,actions);container.append(card);
+    }
+    if(result.truncated){const more=document.createElement('p');more.textContent='Showing the latest 100 correction requests. Use the project selector below to find older returned reports.';container.append(more);}
+  }catch(error){$('corrections-message').textContent=error.message;}
+}
 
 async function loadInbox(){
   try{

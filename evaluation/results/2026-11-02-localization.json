@@ -1,0 +1,323 @@
+{
+  "scope": "Static HTML text candidates only. Dynamic JS/API text and translation quality need separate review.",
+  "language_count": 9,
+  "dictionary_entries": 176,
+  "untranslated_static_candidates": 96,
+  "fallback_text": {
+    "FieldMRV · Admin": [
+      "app/templates/admin.html"
+    ],
+    "Admin": [
+      "app/templates/admin.html",
+      "app/templates/admin.html",
+      "app/templates/admin.html"
+    ],
+    "User and Project Management": [
+      "app/templates/admin.html"
+    ],
+    "Manage users, projects, and project access.": [
+      "app/templates/admin.html"
+    ],
+    "Loading accounts and projects…": [
+      "app/templates/admin.html"
+    ],
+    "Invite people by email": [
+      "app/templates/admin.html"
+    ],
+    "Email addresses": [
+      "app/templates/admin.html"
+    ],
+    "Role": [
+      "app/templates/admin.html",
+      "app/templates/admin.html",
+      "app/templates/admin.html"
+    ],
+    "Field worker": [
+      "app/templates/admin.html",
+      "app/templates/admin.html"
+    ],
+    "Project access (optional; select multiple)": [
+      "app/templates/admin.html"
+    ],
+    "Send sign-up links": [
+      "app/templates/admin.html"
+    ],
+    "Create an account": [
+      "app/templates/admin.html"
+    ],
+    "Initial password": [
+      "app/templates/admin.html"
+    ],
+    "At least 10 characters. Share it with the user separately.": [
+      "app/templates/admin.html"
+    ],
+    "Create account": [
+      "app/templates/admin.html",
+      "app/templates/signup.html"
+    ],
+    "Create a project": [
+      "app/templates/admin.html"
+    ],
+    "Project name": [
+      "app/templates/admin.html"
+    ],
+    "Project type": [
+      "app/templates/admin.html"
+    ],
+    "Biochar": [
+      "app/templates/admin.html"
+    ],
+    "Forestry": [
+      "app/templates/admin.html"
+    ],
+    "Soil carbon": [
+      "app/templates/admin.html"
+    ],
+    "Clean cookstoves": [
+      "app/templates/admin.html"
+    ],
+    "First site name": [
+      "app/templates/admin.html"
+    ],
+    "optional": [
+      "app/templates/admin.html",
+      "app/templates/admin.html"
+    ],
+    "Description": [
+      "app/templates/admin.html"
+    ],
+    "Assign a manager and field workers below after creating the project.": [
+      "app/templates/admin.html"
+    ],
+    "Create project": [
+      "app/templates/admin.html"
+    ],
+    "Accounts": [
+      "app/templates/admin.html"
+    ],
+    "Access": [
+      "app/templates/admin.html",
+      "app/templates/admin.html"
+    ],
+    "Project access": [
+      "app/templates/admin.html"
+    ],
+    "Account": [
+      "app/templates/admin.html"
+    ],
+    "Assign to project": [
+      "app/templates/admin.html"
+    ],
+    "Each assignment uses the account's role. Removing access keeps submitted activities.": [
+      "app/templates/admin.html"
+    ],
+    "Project role": [
+      "app/templates/admin.html"
+    ],
+    "Account status": [
+      "app/templates/admin.html"
+    ],
+    "No accounts assigned to this project.": [
+      "app/templates/admin.html"
+    ],
+    "My reports · FieldMRV": [
+      "app/templates/history.html"
+    ],
+    "View your submitted evidence, review decisions, and issue flags.": [
+      "app/templates/history.html"
+    ],
+    "FieldMRV · Record activity": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "FIELD EVIDENCE": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "(online)": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "Capture project evidence in the field. Your draft saves on this device and automatically syncs to your account when connected.": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "Loading your assigned projects…": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "Loading your saved draft…": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "Your account has a newer draft. Your device copy is preserved until you choose.": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "Checking app files…": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "Checking project data…": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "Checking device storage…": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "0 reports waiting on this device": [
+      "app/templates/index.html",
+      "app/templates/index.html",
+      "app/static/offline.html",
+      "app/static/offline.html"
+    ],
+    "Photo GPS metadata is checked automatically against the site after upload. Upload original photos with camera location tags enabled.": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "JPG/JPEG, PNG, or WebP; up to 10 MB per photo. Choose distinct photos for each category.": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "Submitting locks this record until confirmation. Drafts and photos save on this device and sync when connected.": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "Queued reports stay on this device until confirmed by the server. Keep a file backup before clearing browser storage.": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "Built for work in the field · Open online once to prepare offline access.": [
+      "app/templates/index.html",
+      "app/static/offline.html"
+    ],
+    "FieldMRV · Log in": [
+      "app/templates/login.html"
+    ],
+    "PROJECT EVIDENCE": [
+      "app/templates/login.html"
+    ],
+    "FieldMRV · Manager dashboard": [
+      "app/templates/manager.html"
+    ],
+    "Site location and photo GPS verification": [
+      "app/templates/manager.html"
+    ],
+    "Select a site, then click the map to pin its location. Each photo's embedded GPS will be checked against this point and the allowed distance.": [
+      "app/templates/manager.html"
+    ],
+    "New site name": [
+      "app/templates/manager.html"
+    ],
+    "Create site": [
+      "app/templates/manager.html"
+    ],
+    "Site to configure": [
+      "app/templates/manager.html"
+    ],
+    "Address / location description (optional)": [
+      "app/templates/manager.html"
+    ],
+    "Site latitude": [
+      "app/templates/manager.html"
+    ],
+    "Site longitude": [
+      "app/templates/manager.html"
+    ],
+    "Allowed photo distance (metres)": [
+      "app/templates/manager.html"
+    ],
+    "The address is a label. Confirm the exact site point on the map or enter coordinates.": [
+      "app/templates/manager.html"
+    ],
+    "Map tiles ©": [
+      "app/templates/manager.html"
+    ],
+    "OpenStreetMap contributors": [
+      "app/templates/manager.html"
+    ],
+    ". Coordinates can also be entered directly.": [
+      "app/templates/manager.html"
+    ],
+    "Save site location": [
+      "app/templates/manager.html"
+    ],
+    "Farmer form fields": [
+      "app/templates/manager.html"
+    ],
+    "Edit labels and types, choose required fields, or add and remove fields for this project. Changes apply to new reports; existing evidence stays saved.": [
+      "app/templates/manager.html"
+    ],
+    "Flag photos older than (days)": [
+      "app/templates/manager.html"
+    ],
+    "Add field": [
+      "app/templates/manager.html"
+    ],
+    "Save project fields": [
+      "app/templates/manager.html"
+    ],
+    "Choose checks and give project-specific guidance. AI suggestions never accept or reject reports.": [
+      "app/templates/manager.html"
+    ],
+    "Required fields and evidence": [
+      "app/templates/manager.html"
+    ],
+    "Contradictions between notes and values": [
+      "app/templates/manager.html"
+    ],
+    "Configured quantity bounds and units": [
+      "app/templates/manager.html"
+    ],
+    "Dates and timestamps": [
+      "app/templates/manager.html"
+    ],
+    "Photo support (when images included)": [
+      "app/templates/manager.html"
+    ],
+    "Project review guidance": [
+      "app/templates/manager.html"
+    ],
+    "AI review assistant": [
+      "app/templates/manager.html"
+    ],
+    "Ask AI to suggest issues for your review. Sends report fields, project requirements, existing flags and photo GPS metadata to OpenAI. Findings are suggestions; you decide how to resolve them.": [
+      "app/templates/manager.html"
+    ],
+    "Include photo contents for visual checks": [
+      "app/templates/manager.html"
+    ],
+    "Photos are excluded unless you select this option.": [
+      "app/templates/manager.html"
+    ],
+    "Checking availability…": [
+      "app/templates/manager.html"
+    ],
+    "To request corrections, reject the report and explain the required changes below. Workers can submit a linked corrected report.": [
+      "app/templates/manager.html"
+    ],
+    "People & profiles · FieldMRV": [
+      "app/templates/profiles.html"
+    ],
+    "PEOPLE": [
+      "app/templates/profiles.html"
+    ],
+    "Includes reports submitted or updated during the selected period.": [
+      "app/templates/profiles.html"
+    ],
+    "Showing the latest 100 reports. Choose a shorter period to narrow the list.": [
+      "app/templates/profiles.html"
+    ],
+    "Account recovery · FieldMRV": [
+      "app/templates/recovery.html"
+    ],
+    "Join FieldMRV": [
+      "app/templates/signup.html",
+      "app/templates/signup.html"
+    ],
+    "Offline · Farmer": [
+      "app/static/offline.html"
+    ]
+  }
+}

@@ -24,6 +24,8 @@ function renderUsers() {
   for (const user of users) {
     const row = document.createElement('tr');
     for (const value of [user.full_name, user.username || 'No login', user.email, roleName(user.role), user.is_active ? 'Active' : 'Inactive']) cell(row, value);
+    for(const td of [...row.children].slice(0,3))td.translate=false;
+    const profile=document.createElement('a');profile.href='/people?person='+encodeURIComponent(user.id);profile.textContent=user.full_name;row.children[0].replaceChildren(profile);
     action(row, user.id === self ? 'Your account' : user.is_active ? 'Deactivate' : 'Reactivate', () => mutate(async () => {
       await api(`/admin/users/${user.id}`, 'PATCH', {is_active: !user.is_active});
       await reload(); message(`${user.username || user.full_name} ${user.is_active ? 'deactivated' : 'reactivated'}.`, 'success');

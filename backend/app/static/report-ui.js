@@ -35,6 +35,7 @@ function reportTimeline(activity) {
       const ai = event.details.ai_review, text = document.createElement('p');
       text.textContent = `AI review (${ai.model}, ${ai.prompt_version}; ${ai.include_photos ? 'including photos' : 'metadata only'}): ${ai.summary} · ${ai.flags_added} suggestions added.`;
       item.append(text);
+      if(ai.criteria){const criteria=document.createElement('p');criteria.textContent='AI criteria: '+ai.criteria.checks.join(', ')+(ai.criteria.guidance?' · '+ai.criteria.guidance:'');item.append(criteria);}
     }
     if (event.details.correction_id) { const text=document.createElement('p'); text.textContent='Correction submitted: '+event.details.correction_id; item.append(text); }
     list.append(item);
