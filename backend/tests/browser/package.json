@@ -3,7 +3,10 @@
   "private": true,
   "scripts": {
     "test": "node mobile.cjs && node manager.cjs && node offline.cjs && node queue.cjs && node pilot-settings.cjs && node profiles-languages.cjs && node readiness-corrections.cjs && node manager-language.cjs",
-    "test:layout": "node layout.cjs"
+    "test:layout": "node layout.cjs",
+    "test:translation-storage": "node translation-storage.cjs",
+    "test:workflow": "node workflow.cjs",
+    "test:unit": "node --test ../js/*.test.cjs"
   },
   "devDependencies": {
     "playwright": "1.64.1"

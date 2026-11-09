@@ -270,3 +270,11 @@ See [HTTPS deployment and backup/restore](deployment/README.md), the
 Real phone testing, observed participant sessions, and a public hosting/domain
 setup remain necessary. The synthetic rules baseline is a diagnostic, not a
 measurement of real-world accuracy or participant performance.
+
+## Translation API, photo storage and user trials
+
+See [translation and storage setup](docs/translations-and-storage.md) for the server-side translation generator, native-speaker review export, offline catalog caching, and device storage controls. [User-trial materials](docs/user-trials/README.md) include role-specific tasks and an organization outreach draft. Provider configuration, native-speaker reviews, and real participant trials remain required.
+
+## Guided reports and review queues
+
+The farmer form now offers four guided steps, a pre-submission summary, local photo metadata previews and server-confirmed receipts. Managers have attention queues and project setup checks. See [workflow changes and verification](docs/workflow-improvements.md). No database migration is required.

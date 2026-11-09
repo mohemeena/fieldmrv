@@ -7,7 +7,7 @@ and project JSON configuration; no migration beyond 0009 is needed.
 
 The header offers English, Spanish, French, Hindi, Urdu, Bengali, Tamil, Telugu and
 Nepali. Selection persists in this browser, including on login and cached offline
-forms. Urdu switches the page to right-to-left layout. UI dictionaries are bundled
+forms. Urdu switches the page to right-to-left layout. The generated UI catalog is cached
 locally; no report content is sent to a translation provider. Online preparation
 is still needed before first offline use.
 
@@ -18,8 +18,7 @@ user names, report data, review notes and AI output may remain in English or the
 original language. Native-speaker terminology/accessibility review is outstanding.
 Changing language never changes stored field keys, units, evidence or API values.
 
-Translations live in `backend/app/static/languages.js`. Add a dictionary entry
-with all nine language values; unknown text falls back to its original value.
+Translations now live in `backend/app/static/translations/catalog.json`; `languages.js` displays the catalog. See `docs/translations-and-storage.md` for API generation and native review. Add English source text to the catalog and regenerate all targets through the selected API; unknown text falls back to its original value.
 Do not translate entered report contents. Browser storage failure does not prevent
 selection for the current page, although persistence then cannot be guaranteed.
 

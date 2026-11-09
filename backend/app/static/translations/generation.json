@@ -1,0 +1,77 @@
+{
+  "languages": {
+    "es": {
+      "provider": "google",
+      "last_provider": "google",
+      "generated_at": "2026-11-09T02:22:49.594279+00:00",
+      "native_review": "pending",
+      "source_count": 698,
+      "preserved_from_prior_generation": 608,
+      "new_source_count": 90
+    },
+    "fr": {
+      "provider": "google",
+      "last_provider": "google",
+      "generated_at": "2026-11-09T02:22:49.594302+00:00",
+      "native_review": "pending",
+      "source_count": 698,
+      "preserved_from_prior_generation": 608,
+      "new_source_count": 90
+    },
+    "hi": {
+      "provider": "google",
+      "last_provider": "google",
+      "generated_at": "2026-11-09T02:22:49.594306+00:00",
+      "native_review": "pending",
+      "source_count": 698,
+      "preserved_from_prior_generation": 608,
+      "new_source_count": 90
+    },
+    "ur": {
+      "provider": "google",
+      "last_provider": "google",
+      "generated_at": "2026-11-09T02:22:49.594308+00:00",
+      "native_review": "pending",
+      "source_count": 698,
+      "preserved_from_prior_generation": 608,
+      "new_source_count": 90
+    },
+    "bn": {
+      "provider": "google",
+      "last_provider": "google",
+      "generated_at": "2026-11-09T02:22:49.594310+00:00",
+      "native_review": "pending",
+      "source_count": 698,
+      "preserved_from_prior_generation": 608,
+      "new_source_count": 90
+    },
+    "ta": {
+      "provider": "google",
+      "last_provider": "google",
+      "generated_at": "2026-11-09T02:22:49.594312+00:00",
+      "native_review": "pending",
+      "source_count": 698,
+      "preserved_from_prior_generation": 608,
+      "new_source_count": 90
+    },
+    "te": {
+      "provider": "google",
+      "last_provider": "google",
+      "generated_at": "2026-11-09T02:22:49.594314+00:00",
+      "native_review": "pending",
+      "source_count": 698,
+      "preserved_from_prior_generation": 608,
+      "new_source_count": 90
+    },
+    "ne": {
+      "provider": "google",
+      "last_provider": "google",
+      "generated_at": "2026-11-09T02:22:49.594316+00:00",
+      "native_review": "pending",
+      "source_count": 698,
+      "preserved_from_prior_generation": 608,
+      "new_source_count": 90
+    }
+  },
+  "catalog_sha256": "2849bb0e07b153e287ba16f6ddb580dd75679a236732f67cf11616b63f3a282a"
+}

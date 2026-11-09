@@ -268,6 +268,11 @@ def list_activities(project_id):
         q = q.filter_by(status=request.args["status"])
     if request.args.get("site_id"):
         q = q.filter_by(site_id=parse_uuid(request.args["site_id"], "site_id"))
+    if request.args.get('queue'):
+        if member.role != 'manager': abort(403, description='Project manager permission required.')
+        from .workflow import queue_condition, current_condition
+        q = q.filter(current_condition(), queue_condition(request.args['queue']))
+        return jsonify([activity_json(a) for a in q.order_by(Activity.received_at, Activity.id).all()])
     return jsonify([activity_json(a) for a in q.order_by(Activity.received_at.desc()).all()])
 
 

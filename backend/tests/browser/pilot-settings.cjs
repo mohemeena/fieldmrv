@@ -3,7 +3,7 @@ const folder=process.env.FIELD_MRV_TEST_DIR || '/tmp/fieldmrv-browser',f=JSON.pa
 (async()=>{const b=await chromium.launch({...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'}),headless:true});
  try{
   const context=await b.newContext({...devices['iPhone 13']});const p=await context.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
-  async function signIn(page,username,password){await page.goto('http://127.0.0.1:5063/login');await page.getByLabel('Username').fill(username);await page.getByLabel('Password').fill(password);await page.getByRole('button',{name:'Log in',exact:true}).click();}
+  async function signIn(page,username,password){await page.addInitScript(()=>localStorage.setItem('fieldmrv.form-layout','all'));await page.goto('http://127.0.0.1:5063/login');await page.getByLabel('Username').fill(username);await page.getByLabel('Password').fill(password);await page.getByRole('button',{name:'Log in',exact:true}).click();}
   await signIn(p,'projectmanager1','Manager123!');await p.waitForURL('**/manager');await p.selectOption('#project',f.project);await p.getByText('activities loaded.',{exact:false}).waitFor();
   await p.locator('#project-settings>summary').click();const fields=p.locator('#field-editor>.grid');const keys=await fields.evaluateAll(rows=>rows.map(row=>row.querySelector('input[name=key]').value));
   const index=keys.indexOf('quantity_kg');assert(index>=0);const quantity=fields.nth(index);

@@ -1,8 +1,8 @@
 /* Readiness is based on saved data and the actual cached shell, not navigator.onLine. */
 (() => {
   const el=id=>document.getElementById(id);if(!el('offline-readiness'))return;
-  const cacheName='fieldmrv-shell-v11';
-  const assets=['/static/offline.html','/static/field.js','/static/field.css','/static/field-v11.css','/static/languages.js','/static/offline-status.js'];
+  const cacheName='fieldmrv-shell-i18n-9786770f30ae';
+  const assets=['/static/offline.html','/static/field.js', '/static/field-v14.js', '/static/report-workflow.js', '/static/photo-info.js','/static/field.css','/static/field-v14.css','/static/languages.js', '/static/translation-core.js', '/static/translations/catalog.json','/static/offline-status.js'];
   let shell=false, checking=false;
   function text(id,value){const node=el(id);if(node&&node.textContent!==value)node.textContent=value;}
   function render(){
@@ -18,6 +18,13 @@
     if(state.last_sync){time.dateTime=state.last_sync;time.translate=false;text('offline-last-sync',new Date(state.last_sync).toLocaleString(document.documentElement.lang));}
     else text('offline-last-sync','Not synced yet');
     text('offline-sync-warning',state.conflict?'Resolve the draft conflict before syncing':state.dirty?'Latest changes have not reached your account':'');
+    const action=!window.isSecureContext ? 'Open this address using HTTPS to prepare offline access on your phone.'
+      : !state.initialized ? 'Wait for your saved draft to load. If this continues, reconnect and sign in.'
+      : !state.catalog_ok ? 'Select a project and a site while connected, then check again.'
+      : !state.storage_ok ? 'Save your draft to test device storage. If saving fails, export a backup before closing.'
+      : !shell ? 'Reconnect and reload this page to download the offline app files. Then check again.'
+      : 'Offline collection is ready in this browser. Keep the same address and do not clear site data.';
+    text('offline-action',action);
     el('offline-ready-title').setAttribute('role','status');
   }
   async function check(){

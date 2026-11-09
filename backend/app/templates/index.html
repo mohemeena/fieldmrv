@@ -6,9 +6,9 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="user-id" content="{{ user.id }}">
   <title>FieldMRV · Record activity</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='field-v11.css') }}">
-  <script defer src="{{ url_for('static', filename='field.js') }}"></script>
-<script defer src="/static/languages.js?v=10"></script><script defer src="/static/offline-status.js"></script></head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='field-v14.css') }}">
+  <script defer src="{{ url_for('static', filename='field-v14.js') }}"></script>
+<script defer src="/static/photo-info.js"></script><script defer src="/static/report-workflow.js"></script><script defer src="/static/translation-core.js"></script><script defer src="/static/languages.js?v=13"></script><script defer src="/static/offline-status.js"></script></head>
 <body>
   <header><a href="/" class="brand">Field<span>MRV</span></a><div class="account"><span><span translate="no" dir="auto">{{ user.username }}</span> · <span>Farmer</span></span><form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary" type="submit">Sign out</button></form></div></header>
   <main>
@@ -18,33 +18,38 @@
     <p id="message" role="status" aria-live="polite">Loading your assigned projects…</p>
     <p id="sync-status" role="status" aria-live="polite">Loading your saved draft…</p>
     <div id="draft-conflict" class="card" hidden><p>Your account has a newer draft. Your device copy is preserved until you choose.</p><div class="button-row"><button id="use-server-draft" type="button" class="secondary">Use account draft</button> <button id="keep-device-draft" type="button">Keep this device's draft</button></div></div>
-    <section class="card offline-readiness" id="offline-readiness" data-ready="false"><div class="readiness-heading"><h2 id="offline-ready-title">Checking offline access…</h2><button type="button" id="check-offline" class="secondary">Check again</button></div><ul class="readiness-checks"><li id="offline-shell">Checking app files…</li><li id="offline-catalog">Checking project data…</li><li id="offline-storage">Checking device storage…</li></ul><p id="offline-pending">0 reports waiting on this device</p><p><span>Last account sync</span>: <time id="offline-last-sync">Not synced yet</time></p><p id="offline-sync-warning" role="status"></p><small><span>Offline access uses this browser and device.</span> <strong>Keep a backup before clearing browser storage.</strong> <span>Clearing browser storage can remove unsent reports.</span> <span>Profiles and reviews require internet.</span></small></section>
+    <section class="card offline-readiness" id="offline-readiness" data-ready="false"><div class="readiness-heading"><h2 id="offline-ready-title">Checking offline access…</h2><button type="button" id="check-offline" class="secondary">Check again</button></div><details class="offline-details"><summary>Offline setup details</summary><ul class="readiness-checks"><li id="offline-shell">Checking app files…</li><li id="offline-catalog">Checking project data…</li><li id="offline-storage">Checking device storage…</li></ul><p id="offline-pending">0 reports waiting on this device</p><p><span>Last account sync</span>: <time id="offline-last-sync">Not synced yet</time></p><p id="offline-sync-warning" role="status"></p><small><span>Offline access uses this browser and device.</span> <strong>Keep a backup before clearing browser storage.</strong> <span>Clearing browser storage can remove unsent reports.</span> <span>Profiles and reviews require internet.</span></small></details><p id="offline-action" role="status"></p></section>
+    <section class="card" id="report-guide"><div class="readiness-heading"><h2>Report guide</h2><button id="toggle-guide" type="button" class="secondary">Show all sections</button></div><p id="guide-progress" role="status"></p><nav class="report-steps" aria-label="Report steps"><button type="button" class="secondary" data-step-target="0">1. Project and site</button><button type="button" class="secondary" data-step-target="1">2. Activity details</button><button type="button" class="secondary" data-step-target="2">3. Photo evidence</button><button type="button" class="secondary" data-step-target="3">4. Review and submit</button></nav><p id="guide-message" role="status"></p></section>
+
     <form id="activity-form">
       <fieldset id="fields" disabled>
-        <section class="card">
+        <section class="card" data-report-step="0">
           <div class="section-title"><span>01</span><h2>Where & when</h2></div>
           <div class="grid">
             <label>Project<select id="project" required><option value="">Choose a project</option></select></label>
             <label>Site<select id="site" required><option value="">Choose a site</option></select></label>
           </div>
         </section>
-        <section class="card">
+        <section class="card" data-report-step="1">
           <div class="section-title"><span>02</span><h2>Batch details</h2></div>
           <div id="project-fields" class="grid"></div>
           <label>Batch / record reference<input id="batch" maxlength="200"></label>
           <label>Field notes<textarea id="notes" rows="3" maxlength="4000"></textarea></label>
         </section>
-        <section class="card">
+        <section class="card" data-report-step="2">
           <div class="section-title"><span>03</span><h2>Photo location verification</h2></div>
           <p id="location-status">Photo GPS metadata is checked automatically against the site after upload. Upload original photos with camera location tags enabled.</p>
           <button type="button" id="capture-location" class="secondary">Capture optional browser location</button>
         </section>
-        <section class="card"><h2>Photo evidence</h2><p id="evidence-help"></p><div id="photo-fields"></div><p>JPG/JPEG, PNG, or WebP; up to 10 MB per photo. Choose distinct photos for each category.</p></section>
+        <section class="card" data-report-step="2"><h2>Photo evidence</h2><p id="evidence-help"></p><p id="photo-storage" role="status"></p><button id="protect-storage" type="button" class="secondary">Protect offline storage</button><p id="storage-protection" role="status"></p><div id="photo-fields"></div><p>JPG/JPEG, PNG, or WebP; up to 10 MB per photo. Choose distinct photos for each category.</p></section>
+        <section class="card" data-report-step="3"><h2>Review before sending</h2><p>Check the project, site, details and photo categories. A report is received only after the server confirms it.</p><dl id="report-summary"></dl><ul id="review-blockers"></ul></section>
+        <div class="button-row guide-navigation"><button id="guide-back" type="button" class="secondary">Previous step</button><button id="guide-next" type="button">Continue</button></div>
         <p class="hint">Submitting locks this record until confirmation. Drafts and photos save on this device and sync when connected.</p>
         <details><summary>Optional file backup</summary><label>Restore exported backup<input id="import-backup" type="file" accept="application/json,.json"></label><button type="button" id="export-backup" class="secondary">Export backup</button></details>
         <div class="button-row"><button id="queue-report" type="button" class="secondary">Save to queue & start next report</button><button id="clear-draft" type="button" class="secondary">Clear saved draft</button></div><div class="actions"><button type="button" id="save-draft" class="secondary">Save draft</button><button type="submit" id="submit">Submit activity →</button></div>
       </fieldset>
     </form>
+    <section class="card" id="delivery-card"><h2>Report delivery</h2><p id="delivery-state" role="status" aria-live="polite">Loading saved reports…</p><p id="delivery-detail"></p><div class="button-row"><button id="retry-delivery" type="button" class="secondary" hidden>Retry sending saved report</button><button id="start-report" type="button" class="secondary" hidden>Start a new report</button><a class="correction-link" href="/field/reports">Check received reports online</a></div><div id="delivery-receipts"></div></section>
     <section class="card"><h2>Reports waiting to sync</h2><p id="queue-count">0 reports waiting on this device</p><p>Queued reports stay on this device until confirmed by the server. Keep a file backup before clearing browser storage.</p><button id="sync-queue" type="button" class="secondary">Sync queued reports</button><p id="queue-progress" role="status"></p><div id="report-queue"></div></section>
     <footer>Built for work in the field · Open online once to prepare offline access.</footer>
   </main>

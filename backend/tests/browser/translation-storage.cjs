@@ -1,0 +1,46 @@
+const {chromium,devices}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('fs');const path=require('path');
+const dir=process.env.FIELD_MRV_TEST_DIR||'/tmp/fieldmrv-browser';
+const catalog=require('../../app/static/translations/catalog.json');
+const fixture=JSON.parse(fs.readFileSync(path.join(dir,'fixture.json')));
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true});
+ try {
+  const context=await browser.newContext({...devices['iPhone 13']});
+  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(()=>localStorage.setItem('fieldmrv.form-layout','all'));await page.goto('http://127.0.0.1:5063/login');
+  await page.getByLabel('Username',{exact:true}).fill('farmer1');
+  await page.getByLabel('Password',{exact:true}).fill('Farmer123!');
+  await page.getByRole('button',{name:'Log in',exact:true}).click();
+  await page.waitForURL('**/field');await page.waitForFunction(()=>!document.querySelector('#fields').disabled);
+  await page.selectOption('#project',fixture.project);await page.selectOption('#site',fixture.site);
+  await page.locator('#photo-storage').getByText('Photo storage on this device:',{exact:false}).waitFor();
+  const category=page.locator('.photo-category').filter({has:page.getByRole('heading',{name:'production',exact:true})});
+  await category.getByLabel('Add photos',{exact:true}).setInputFiles(path.join(dir,'red.jpg'));
+  await page.getByText('Photo changes saved on this device.',{exact:false}).waitFor();
+  const saved=await page.evaluate(()=>draft.photos.production[0].base64);
+  await page.evaluate(()=>Object.defineProperty(navigator,'storage',{configurable:true,value:{estimate:async()=>({quota:100,usage:99})}}));
+  await category.getByLabel('Add photos',{exact:true}).setInputFiles(path.join(dir,'large.jpg'));
+  await page.getByText('Not enough device storage for these photos.',{exact:false}).waitFor();
+  assert.equal(await page.evaluate(()=>draft.photos.production.length),1);
+  assert.equal(await page.evaluate(()=>draft.photos.production[0].base64),saved);
+  await page.getByRole('button',{name:'Protect offline storage',exact:true}).click();
+  await page.locator('#storage-protection').getByText('did not grant persistent storage',{exact:false}).waitFor();
+  await page.evaluate(()=>delete navigator.storage);
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready});
+  await page.reload();await page.waitForFunction(()=>navigator.serviceWorker.controller);
+  await page.selectOption('#language-select','es');
+  await page.getByRole('button',{name:catalog['Sign out'].es,exact:true}).waitFor();
+  await context.setOffline(true);await page.reload();
+  await page.getByRole('heading',{name:catalog['Record your work.'].es,exact:true}).waitFor();
+  assert.equal(await page.locator('html').getAttribute('lang'),'es');
+  assert.equal(await page.locator('.translation-notice').count(),0);
+  await page.locator('#offline-readiness[data-ready=true]').waitFor();
+  assert.equal(await page.evaluate(()=>draft.photos.production[0].base64),saved);
+  await page.screenshot({path:path.join(dir,'translation-storage-phone.png'),fullPage:true});
+  assert.deepEqual(errors,[]);
+  await context.close();
+  console.log('Phone: storage pressure preserves originals; denied persistence is explained; server catalog loads offline.');
+ } finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1)});

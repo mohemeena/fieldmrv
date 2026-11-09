@@ -6,7 +6,7 @@ const fixture=JSON.parse(fs.readFileSync(path.join(artifactDir,'fixture.json'),'
  const results=[];
  for (const [name, options] of [['phone-small',{viewport:{width:360,height:740},isMobile:true,hasTouch:true}],['phone-large',{...devices['iPhone 13']}],['tablet',{viewport:{width:768,height:1024},hasTouch:true}]]) {
   const context=await browser.newContext({...options,acceptDownloads:true}); const page=await context.newPage(); const errors=[]; page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('http://127.0.0.1:5063/login');
+  await page.addInitScript(()=>localStorage.setItem('fieldmrv.form-layout','all'));await page.goto('http://127.0.0.1:5063/login');
   console.log(name, (await page.locator('form').innerText()).slice(0,180));
   await page.getByLabel('Username').fill('farmer1'); await page.getByLabel('Password').fill('Farmer123!'); await page.getByRole('button',{name:'Log in',exact:true}).click();
   await page.waitForURL('**/field'); await page.waitForFunction(()=>document.querySelector('#fields')?.disabled===false);
@@ -27,7 +27,7 @@ const fixture=JSON.parse(fs.readFileSync(path.join(artifactDir,'fixture.json'),'
   await context.close(); results.push(name+': upload JPG, replace uppercase JPG, preview, remove, touch layout passed');
  }
  const context=await browser.newContext({...devices['iPhone 13'],acceptDownloads:true});const page=await context.newPage(); const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://127.0.0.1:5063/login'); await page.getByLabel('Username').fill('farmer1');await page.getByLabel('Password').fill('Farmer123!');await page.getByRole('button',{name:'Log in',exact:true}).click(); await page.waitForURL('**/field');
+ await page.addInitScript(()=>localStorage.setItem('fieldmrv.form-layout','all'));await page.goto('http://127.0.0.1:5063/login'); await page.getByLabel('Username').fill('farmer1');await page.getByLabel('Password').fill('Farmer123!');await page.getByRole('button',{name:'Log in',exact:true}).click(); await page.waitForURL('**/field');
  await page.goto('http://127.0.0.1:5063/field/reports'); await page.selectOption('#project',fixture.project); await page.getByRole('link',{name:'Correct this report and replace photos'}).click();
  await page.getByText('Correction loaded.',{exact:false}).waitFor();
  await page.locator('#quantity_kg').fill('25');

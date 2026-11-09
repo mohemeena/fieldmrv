@@ -1,8 +1,17 @@
 /* Persist the complete immutable request before attempting network delivery. */
 const $ = id => document.getElementById(id);
+// getRandomValues remains available on local HTTP; randomUUID requires HTTPS.
+function draftUUID() {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 15) | 64;
+  bytes[8] = (bytes[8] & 63) | 128;
+  const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+}
 let user = document.querySelector('meta[name=user-id]').content || localStorage.getItem('fieldmrv:active-user');
 let draft = {fields: {}, locationData: {}, photos: {}, pending: null, projects: [], sites: {}, queue: [], uploads: {}}, busy = false;
-let resumableSupported = false, queueFlight = null, queueing = false, preparingSubmit = false;
+let resumableSupported = false, queueFlight = null, queueing = false, preparingSubmit = false, renderedProjectId = '';
 const database = new Promise((resolve, reject) => {
   const req = indexedDB.open('fieldmrv-evidence', 1);
   req.onupgradeneeded = () => req.result.createObjectStore('drafts');
@@ -29,12 +38,13 @@ async function saveDraft(changed = true) {
   try {
     await storage('readwrite', draft);
     deviceSaveHealthy = true;
+    window.fieldMRVWorkflow?.refresh();
     if (changed && initialized) {
       syncStatus('Saved on this device · waiting to save to your account');
       clearTimeout(syncTimer); syncTimer = setTimeout(() => syncDraft(), 1000);
     }
     return true;
-  } catch { deviceSaveHealthy = false; message('Device storage failed. Export a backup before closing this page.', 'error'); return false; }
+  } catch (error) { deviceSaveHealthy = false; message(error?.name === 'QuotaExceededError' ? 'Device storage is full. Your last saved draft is preserved. Export a backup before closing this page, then free space or sync waiting reports.' : 'Device storage failed. Export a backup before closing this page.', 'error'); return false; }
 }
 function payload() {
   const result = JSON.parse(JSON.stringify({fields: draft.fields, locationData: draft.locationData, photos: draft.photos, pending: draft.pending, ...(draft.record_id ? {record_id: draft.record_id} : {})}));
@@ -47,10 +57,10 @@ function showConflict(remote) {
   lock();
 }
 function applyRemote(remote) {
-  const catalog = {projects: draft.projects, sites: draft.sites, queue: draft.queue || [], uploads: draft.uploads || {}};
+  const catalog = {projects: draft.projects, sites: draft.sites, queue: draft.queue || [], uploads: draft.uploads || {}, receipts: draft.receipts || []};
   if (remote.draft?.pending) remote.draft.pending.body.photos = Object.values(remote.draft.photos).flat();
   draft = {...(remote.draft || {fields: {}, locationData: {}, photos: {}, pending: null}), ...catalog,
-    record_id: remote.draft?.record_id || crypto.randomUUID?.(),
+    record_id: remote.draft?.record_id || draftUUID(),
     _sync: {revision: remote.revision, dirty: false, generation: 0, mutation: null, last_synced_at:new Date().toISOString()}};
 }
 async function syncDraft() {
@@ -64,7 +74,7 @@ async function syncDraft() {
       while (syncMeta().dirty || syncMeta().mutation) {
         const meta = syncMeta();
         if (!meta.mutation) {
-          meta.mutation = {id: crypto.randomUUID(), revision: meta.revision, generation: meta.generation, draft: payload()};
+          meta.mutation = {id: draftUUID(), revision: meta.revision, generation: meta.generation, draft: payload()};
           if (!await saveDraft(false)) return false;
         }
         const sent = meta.mutation;
@@ -102,10 +112,15 @@ function collect() {
   for (const input of document.querySelectorAll('#activity-form input:not([type=file]), #activity-form select, #activity-form textarea')) draft.fields[input.id] = input.value;
 }
 async function api(path, options = {}) {
-  const response = await fetch(path, {...options, signal: AbortSignal.timeout(30000)});
+  let response;
+  try {response = await fetch(path, {...options, signal: AbortSignal.timeout(30000)});}
+  catch (cause) {
+    const error=new Error(cause?.name==='TimeoutError'||cause?.name==='AbortError' ? 'The connection timed out. Keep this page open and retry when connected.' : 'Cannot reach the server. Check your internet connection and try again.');
+    error.network=true;throw error;
+  }
   let body;
   try { body = await response.json(); }
-  catch { const error = new Error(`Server returned an unreadable response (${response.status}). Restart Flask and check its terminal.`); error.status = response.status; throw error; }
+  catch { const error = new Error(`The server could not process the request (${response.status}). Try again; contact your project manager if it continues.`); error.status = response.status; throw error; }
   if (!response.ok) { const error = new Error(body.error || `Request failed (${response.status})`); error.status = response.status; error.body = body; throw error; }
   return body;
 }
@@ -117,6 +132,7 @@ function lock() {
   for (const button of document.querySelectorAll('#photo-fields button')) button.disabled = !!draft.pending || busy || !!conflict || !initialized;
   $('capture-location').disabled = !!draft.pending || busy || !!conflict || !initialized;
   if ($('queue-report')) $('queue-report').disabled = busy || queueing || preparingSubmit || !!conflict || !initialized;
+  window.fieldMRVWorkflow?.refresh();
   $('submit').disabled = busy || preparingSubmit || queueing || !!conflict || !initialized; $('submit').textContent = draft.pending ? (busy || preparingSubmit || queueing ? 'Saving / sending report…' : 'Retry saved submission →') : 'Submit activity →';
 }
 function renderFields() {
@@ -159,18 +175,61 @@ async function readPhoto(file, category) {
   });
   return {category, content_type: mime, base64};
 }
+const MAX_DEVICE_PHOTO_BYTES = 64 * 1024 * 1024;
+function encodedPhotoBytes(photos) {
+  return Object.values(photos || {}).flat().reduce((total, photo) => total + (photo.base64?.length || 0), 0);
+}
+function devicePhotoBytes(photos = draft.photos) {
+  // Pending photos share the active photos. Queued records are separate evidence.
+  return encodedPhotoBytes(photos) + (draft.queue || []).reduce((total, record) =>
+    total + (record.body.photos || []).reduce((n, photo) => n + (photo.base64?.length || 0), 0), 0);
+}
+async function photoCapacity(photos) {
+  return checkPhotoCapacity(devicePhotoBytes(photos), devicePhotoBytes());
+}
+async function checkPhotoCapacity(proposed, current = devicePhotoBytes()) {
+  // Always allow removal/replacement with smaller evidence, even when already over limit.
+  if (proposed <= current) return;
+  if (proposed > MAX_DEVICE_PHOTO_BYTES) throw new Error('Device photo limit reached. Sync waiting reports or remove an unneeded photo before adding more.');
+  let estimate;
+  try { estimate = await navigator.storage?.estimate(); } catch (_) { return; }
+  if (estimate?.quota && Number.isFinite(estimate.usage)) {
+    // Base64 and structured-clone representations can require additional space.
+    const needed = (proposed - current) * 2 + 1024 * 1024;
+    if (estimate.quota - estimate.usage < needed) throw new Error('Not enough device storage for these photos. Your saved evidence is unchanged. Sync waiting reports or export a backup first.');
+  }
+}
+async function refreshPhotoStorage() {
+  const node = $('photo-storage'); if (!node) return;
+  const total = devicePhotoBytes();
+  node.textContent = `Photo storage on this device: ${(total / 1024 / 1024).toFixed(1)} / 64 MB (encoded evidence).`;
+  node.dataset.kind = total > MAX_DEVICE_PHOTO_BYTES * 0.8 ? 'error' : '';
+  try {
+    const estimate = await navigator.storage?.estimate();
+    if (estimate?.quota && Number.isFinite(estimate.usage)) node.textContent += ` About ${Math.max(0, (estimate.quota - estimate.usage) / 1024 / 1024).toFixed(0)} MB browser space available.`;
+  } catch (_) { /* Estimates are optional; actual IndexedDB failures remain handled. */ }
+}
+$('protect-storage')?.addEventListener('click', async () => {
+  const status = $('storage-protection');
+  try {
+    const granted = await navigator.storage?.persist?.();
+    status.textContent = granted ? 'Persistent storage enabled. Keep backups of unsent reports.' : 'This browser did not grant persistent storage. Keep backups of unsent reports.';
+  } catch (_) { status.textContent = 'Storage protection unavailable. Keep backups of unsent reports.'; }
+});
 async function changePhotos(category, photos) {
   const previous = draft.photos[category];
   const count = Object.entries(draft.photos).filter(([key]) => key !== category).reduce((n, [, items]) => n + items.length, photos.length);
   if (count > 8) throw new Error('Choose at most 8 photos total. Remove a photo before adding another.');
   const all = [...Object.entries(draft.photos).filter(([key]) => key !== category).flatMap(([, items]) => items), ...photos];
   if (new Set(all.map(photo => photo.base64)).size !== all.length) throw new Error('That photo is already attached. Use distinct evidence photos.');
+  await photoCapacity({...draft.photos, [category]: photos});
   draft.photos[category] = photos;
   if (!await saveDraft()) { draft.photos[category] = previous || []; return false; }
   renderPhotos(rules()); message('Photo changes saved on this device. Account sync will follow when connected.', 'success');
   return true;
 }
 function renderPhotos(config) {
+  refreshPhotoStorage();
   $('photo-fields').replaceChildren(); if (!config) return;
   for (const category of config.photos) {
     const section = document.createElement('section'); section.className = 'photo-category';
@@ -186,6 +245,11 @@ function renderPhotos(config) {
         const files = [...(input.files || [])]; if (!files.length || busy || draft.pending || conflict) return;
         busy = true; lock();
         try {
+          if (files.length + (replaceIndex == null ? Object.values(draft.photos).flat().length : Object.values(draft.photos).flat().length - 1) > 8) throw new Error('Choose at most 8 photos total. Remove a photo before adding another.');
+          if (files.some(file => !file.size || file.size > 10 * 1024 * 1024)) throw new Error('Each photo must be at most 10 MB.');
+          const replacedBytes = replaceIndex == null ? 0 : (draft.photos[category]?.[replaceIndex]?.base64.length || 0);
+          const addedBytes = files.reduce((total, file) => total + Math.ceil(file.size / 3) * 4, 0);
+          await checkPhotoCapacity(devicePhotoBytes() - replacedBytes + addedBytes);
           const loaded = [];
           for (const file of files) loaded.push(await readPhoto(file, category));
           const next = [...(draft.photos[category] || [])];
@@ -211,7 +275,13 @@ function renderPhotos(config) {
         catch (error) { message(error.message, 'error'); }
         finally { busy = false; lock(); renderPhotos(rules()); }
       });
-      item.append(remove); section.append(item);
+      const info=document.createElement('p');info.className='photo-metadata';
+      const bytes=Math.floor(photo.base64.length*3/4)-(photo.base64.endsWith('==')?2:photo.base64.endsWith('=')?1:0);
+      const preview=window.FieldMRVPhotoInfo?.inspect(photo);
+      info.textContent=`${photo.content_type} · ${(bytes/1024/1024).toFixed(2)} MB. `;
+      const guidance=document.createElement('span');
+      guidance.textContent=preview?.status==='available'?'Embedded GPS found. The server will compare it with the site after upload.':preview?.status==='missing'?'No embedded GPS found. This photo may be flagged for review.':'GPS preview unavailable. The server will check the original photo after upload.';
+      info.append(guidance);item.append(info,remove); section.append(item);
     });
     $('photo-fields').append(section);
   }
@@ -219,6 +289,7 @@ function renderPhotos(config) {
 function render() {
   options('project', draft.projects, 'Choose a project', draft.fields.project || draft.projects[0]?.id || '');
   options('site', draft.sites[$('project').value] || [], 'Choose a site', draft.fields.site || '');
+  renderedProjectId = $('project').value;
   $('batch').value = draft.fields.batch || ''; $('notes').value = draft.fields.notes || '';
   renderFields(); renderQueue(); $('fields').disabled = false; lock();
   const gps = draft.locationData;
@@ -234,6 +305,10 @@ async function refresh() {
 }
 $('project').addEventListener('change', async () => {
   if (draft.fields.correction_of) { $('project').value = draft.fields.project; message('A correction stays in its original project.', 'error'); return; }
+  const hasEvidence=Object.values(draft.photos).some(items=>items.length)||Object.entries(draft.fields).some(([key,value])=>!['project','site'].includes(key)&&value);
+  if(renderedProjectId&&renderedProjectId!==$('project').value&&hasEvidence&&!window.confirm('Changing projects clears this unfinished report and its photos. Save it to the queue or export a backup first. Continue?')){
+    $('project').value=renderedProjectId;collect();await saveDraft();return;
+  }
   draft.fields = {project: $('project').value}; draft.photos = {}; draft.locationData = {}; render(); collect(); await saveDraft();
 });
 $('activity-form').addEventListener('input', event => { if (event.target.type !== 'file') { collect(); saveDraft(); } });
@@ -276,11 +351,11 @@ async function preparePending() {
     const config = rules(); if (!config) return;
     const photos = Object.values(draft.photos).flat();
     if (photos.length < config.min_photos || config.photos.some(category => !draft.photos[category]?.length)) return message('Add all required photo evidence.', 'error');
-    if (!crypto.randomUUID) return message('Open this site using HTTPS to collect evidence on your phone.', 'error');
+    if (typeof crypto.randomUUID !== 'function') return message('Open this site using HTTPS to collect evidence on your phone.', 'error');
     collect(); const data = {batch_reference: $('batch').value.trim(), notes: $('notes').value.trim()};
     for (const f of config.fields) if ($(f.key).value !== '') data[f.key] = ['number', 'integer'].includes(f.kind) ? Number($(f.key).value) : $(f.key).value.trim();
     const correction = draft.fields.correction_of ? {correction_of: draft.fields.correction_of, correction_revision: Number(draft.fields.correction_revision)} : {};
-    draft.pending = {id: crypto.randomUUID(), body: {...correction, ...(draft.record_id ? {draft_id:draft.record_id} : {}), project_id: $('project').value, site_id: $('site').value, activity_type: config.activity_type, captured_at: new Date().toISOString(), ...draft.locationData, data, photos}};
+    draft.pending = {id: draftUUID(), body: {...correction, ...(draft.record_id ? {draft_id:draft.record_id} : {}), project_id: $('project').value, site_id: $('site').value, activity_type: config.activity_type, captured_at: new Date().toISOString(), ...draft.locationData, data, photos}};
     lock();
     if (!await saveDraft()) { draft.pending = null; lock(); return; }
   }
@@ -288,7 +363,7 @@ async function preparePending() {
 }
 
 async function submit(event) {
-  event?.preventDefault(); if (busy || conflict || !initialized) return;
+  event?.preventDefault(); if (window.fieldMRVWorkflow?.beforeSubmit() === false) return; if (busy || conflict || !initialized) return;
   if (preparingSubmit || queueing) return;
   preparingSubmit=true;lock();
   try {
@@ -300,11 +375,12 @@ async function submit(event) {
     if (!resumableSupported && !await syncDraft()) throw syncFailure || new Error('Account draft is not synced yet. Check the draft save status');
     if (conflict) throw new Error('Resolve the account draft conflict before submitting.');
     const activity = await sendActivity(draft.pending,csrf);
+    rememberReceipt(activity);
     // Clear only after acknowledgement; a lost response safely retries the same UUID.
     if (draft.uploads) delete draft.uploads[draft.pending.id];
-    draft.record_id=crypto.randomUUID?.();
+    draft.record_id=draftUUID();
     draft.pending = null; draft.photos = {}; draft.locationData = {}; draft.fields = {project: activity.project_id, site: activity.site_id};
-    try { applyRemote(await api('/draft')); } catch { draft._sync = {revision: syncMeta().revision, dirty: false, generation: 0, mutation: null}; }
+    try { const remote=await api('/draft');applyRemote(remote);if(!remote.draft)draft.fields={project:activity.project_id,site:activity.site_id}; } catch { draft._sync = {revision: syncMeta().revision, dirty: false, generation: 0, mutation: null}; }
     if (await saveDraft(false)) { render(); syncStatus('Submission confirmed. Ready for a new draft.'); message(`Submitted; photo GPS verification is available in My past reports. Record ID: ${activity.id}`, 'success'); }
   } catch (error) {
     if (error.status === 409 && draft.pending?.body.correction_of) {
@@ -336,7 +412,7 @@ setInterval(() => { if (initialized && !busy) { if (syncMeta().dirty) syncDraft(
     if (!user) throw new Error('Open this site and sign in online once before using it offline.');
     localStorage.setItem('fieldmrv:active-user', user);
     const saved = await storage('readonly'); draft = saved || draft;
-    draft.queue ||= []; draft.uploads ||= {}; draft.record_id ||= crypto.randomUUID?.();
+    draft.queue ||= []; draft.uploads ||= {}; draft.record_id ||= draftUUID();
     if (!draft._sync) draft._sync = {revision: 0, dirty: !!saved && (!!draft.pending || Object.keys(draft.photos).length > 0 || Object.keys(draft.fields).some(key => !['project', 'site'].includes(key) && draft.fields[key])), generation: 0, mutation: null};
     // Migrate text-only drafts from the previous form.
     const legacy = JSON.parse(localStorage.getItem(`fieldmrv:draft:${user}`) || 'null');
@@ -387,13 +463,21 @@ async function loadCorrection() {
 $('clear-draft').addEventListener('click', async () => {
   if (busy || conflict || draft.pending) { message('Confirm the pending submission or resolve the draft conflict before clearing.', 'error'); return; }
   if (!window.confirm('Clear this draft and its photos? Export a backup first if you need a copy.')) return;
-  draft.record_id=crypto.randomUUID?.();
+  draft.record_id=draftUUID();
   draft.fields = {project: $('project').value, site: $('site').value}; draft.photos = {}; draft.locationData = {};
   if (await saveDraft()) { render(); await syncDraft(); message('Draft cleared. Submitted reports are preserved.'); }
 });
 
 
+let sendingReportId = null;
+function rememberReceipt(activity) {
+  draft.receipts=[{id:activity.id,project_id:activity.project_id,site_id:activity.site_id,received_at:activity.received_at || new Date().toISOString()},...(draft.receipts||[]).filter(item=>item.id!==activity.id)].slice(0,10);
+}
 async function sendActivity(record, csrf) {
+  sendingReportId=record.id;window.fieldMRVWorkflow?.refresh();
+  try { return await deliverActivity(record,csrf); } finally { sendingReportId=null;window.fieldMRVWorkflow?.refresh(); }
+}
+async function deliverActivity(record, csrf) {
   const headers={'Content-Type':'application/json','X-CSRF-Token':csrf};
   let body=record.body;
   if (resumableSupported) {
@@ -404,14 +488,14 @@ async function sendActivity(record, csrf) {
       const bytes=Uint8Array.from(atob(photo.base64),c=>c.charCodeAt(0));
       const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(n=>n.toString(16).padStart(2,'0')).join('');
       const mapping=draft.uploads[record.id];
-      if (!mapping[digest]) { mapping[digest]=crypto.randomUUID(); if (!await saveDraft(false)) throw new Error('Device saving failed; upload paused.'); }
+      if (!mapping[digest]) { mapping[digest]=draftUUID(); if (!await saveDraft(false)) throw new Error('Device saving failed; upload paused.'); }
       let status;
       const start=()=>api('/uploads',{method:'POST',headers,body:JSON.stringify({id:mapping[digest],project_id:body.project_id,
         category:photo.category,content_type:photo.content_type,total_bytes:bytes.length,sha256:digest})});
       try { status=await start(); }
       catch(error) {
         if (error.status!==410) throw error;
-        mapping[digest]=crypto.randomUUID(); if (!await saveDraft(false)) throw new Error('Device saving failed; upload paused.'); status=await start();
+        mapping[digest]=draftUUID(); if (!await saveDraft(false)) throw new Error('Device saving failed; upload paused.'); status=await start();
       }
       if (status.status==='used') throw new Error('Evidence was already submitted. Refresh your past reports before retrying.');
       while (status.received_bytes<bytes.length) {
@@ -457,7 +541,7 @@ function renderQueue() {
       const project=draft.projects.find(p=>p.id===record.body.project_id);
       for (const f of project?.requirements.fields || []) fields[f.key]=String(record.body.data[f.key] ?? '');
       const photos={};for (const photo of record.body.photos) (photos[photo.category] ||= []).push(photo);
-      draft={...draft,fields,photos,locationData:{},record_id:record.body.draft_id || crypto.randomUUID(),pending:null,queue:records.filter(r=>r.id!==record.id)};
+      draft={...draft,fields,photos,locationData:{},record_id:record.body.draft_id || draftUUID(),pending:null,queue:records.filter(r=>r.id!==record.id)};
       // A validated rejection can be edited. Connectivity failures may have committed;
       // retain the original immutable ID until an acknowledgement is checked.
       if (record.state!=='needs_changes') draft.pending={id:record.id,body:record.body};
@@ -479,7 +563,7 @@ async function queueCurrent() {
   const encoded=[...(draft.queue||[]),record].reduce((sum,r)=>sum+r.body.photos.reduce((n,p)=>n+p.base64.length,0),0);
   if (encoded>64*1024*1024) { if(!wasPending) {draft.pending=null;await saveDraft();lock();} return message('The offline queue is near its photo storage limit. Submit online before adding more evidence.','error'); }
   const previous=draft;
-  draft={...draft,queue:[...(draft.queue||[]),record],record_id:crypto.randomUUID(),pending:null,fields:{project:record.body.project_id,site:record.body.site_id},photos:{},locationData:{}};
+  draft={...draft,queue:[...(draft.queue||[]),record],record_id:draftUUID(),pending:null,fields:{project:record.body.project_id,site:record.body.site_id},photos:{},locationData:{}};
   if (!await saveDraft()) {draft=previous;return;}
   render();message('Report saved in the device queue. You can collect the next report.','success');
   if (navigator.onLine!==false) flushQueue();
@@ -488,6 +572,7 @@ async function queueCurrent() {
 
 async function flushQueue() {
   if (!initialized || queueFlight || busy || conflict || navigator.onLine===false || !(draft.queue||[]).some(r=>r.state!=='needs_changes')) return;
+  let queueError=null;
   queueFlight=(async()=>{
     try {
       if (syncFlight) await syncFlight;
@@ -496,7 +581,8 @@ async function flushQueue() {
       for (const record of [...draft.queue]) {
         if (record.state==='needs_changes') continue;
         try {
-          await sendActivity(record,csrf);
+          const activity=await sendActivity(record,csrf);
+          rememberReceipt(activity);
           draft.queue=draft.queue.filter(r=>r.id!==record.id);delete draft.uploads[record.id];
           if (resumableSupported) {
             const remote=await api('/draft');
@@ -508,16 +594,16 @@ async function flushQueue() {
           }
           if (!await saveDraft(false)) break;
         } catch(error) {
-          record.error=error.message;
+          record.error=error.message;queueError=error.message;
           if ([400,413].includes(error.status) || error.status===409 && record.body.correction_of) record.state='needs_changes';
           await saveDraft(false);
           if (record.state!=='needs_changes') break;
         }
       }
-    } catch(error) {if ($('queue-progress')) $('queue-progress').textContent=error.message;}
+    } catch(error) {queueError=error.message;if ($('queue-progress')) $('queue-progress').textContent=error.message;}
   })();
   renderQueue();
-  try {await queueFlight;} finally {queueFlight=null;renderQueue();if ($('queue-progress')) $('queue-progress').textContent='Queue saved on this device. Confirmed reports appear in My past reports.';}
+  try {await queueFlight;} finally {queueFlight=null;renderQueue();if ($('queue-progress')) $('queue-progress').textContent=queueError || (draft.queue.length ? 'Some reports are still waiting on this device. Keep the page open and retry when connected.' : 'All queued reports were received by the server. Check My past reports.');window.fieldMRVWorkflow?.refresh();}
 }
 $('queue-report')?.addEventListener('click',queueCurrent);
 $('sync-queue')?.addEventListener('click',flushQueue);

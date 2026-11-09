@@ -4,13 +4,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
-source=(root/'app/static/languages.js').read_text()
-entries=[]
-for block in re.findall(r'const (?:extraRows|rows)=`(.*?)`;',source,re.S):
-    entries.extend(line.split('|') for line in block.splitlines() if line.strip())
-errors=[row[0] for row in entries if len(row)!=9]
-if errors:raise SystemExit('Incomplete dictionary rows: '+repr(errors))
-keys={row[0] for row in entries}
+catalog=json.loads((root/'app/static/translations/catalog.json').read_text())
+keys=set(catalog)
+missing_by_language={code:sum(not values.get(code) for values in catalog.values()) for code in ('es','fr','hi','ur','bn','ta','te','ne')}
 class Text(HTMLParser):
     def __init__(self):super().__init__();self.skip=0;self.text=[]
     def handle_starttag(self,tag,attrs):
@@ -27,6 +23,6 @@ for path in [*sorted((root/'app/templates').glob('*.html')),root/'app/static/off
     for value in parser.text:
         if value not in keys:missing.setdefault(value,[]).append(str(path.relative_to(root)))
 result={'scope':'Static HTML text candidates only. Dynamic JS/API text and translation quality need separate review.',
-        'language_count':9,'dictionary_entries':len(keys),'untranslated_static_candidates':len(missing),'fallback_text':missing}
-output=root.parent/'evaluation/results/2026-11-02-localization.json';output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+        'language_count':9,'missing_by_language':missing_by_language,'dictionary_entries':len(keys),'untranslated_static_candidates':len(missing),'fallback_text':missing}
+output=root.parent/'evaluation/results/localization-current.json';output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({k:v for k,v in result.items() if k!='fallback_text'}))

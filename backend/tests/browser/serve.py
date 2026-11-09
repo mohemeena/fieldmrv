@@ -7,7 +7,7 @@ from app.models import User, Project, Site, PasswordReset, Invitation
 from test_api import geotagged_photo
 folder=Path(tempfile.mkdtemp(prefix='fieldmrv-mobile-'))
 artifacts=Path(os.getenv('FIELD_MRV_TEST_DIR','/tmp/fieldmrv-browser')); artifacts.mkdir(parents=True,exist_ok=True)
-app=create_app({'SQLALCHEMY_DATABASE_URI':'sqlite:///'+str(folder/'ui.sqlite'),'SECRET_KEY':'isolated-test-session','AUTH_RATE_LIMIT_ENABLED':False,'PUBLIC_BASE_URL':'http://127.0.0.1:5063', 'INVITATION_MAIL_SENDER':lambda *_:None, 'MAIL_SENDER':lambda *_:None})
+app=create_app({'SQLALCHEMY_DATABASE_URI':'sqlite:///'+str(folder/'ui.sqlite'),'SECRET_KEY':'isolated-test-session','TEMPLATES_AUTO_RELOAD':True,'AUTH_RATE_LIMIT_ENABLED':False,'PUBLIC_BASE_URL':'http://127.0.0.1:5063', 'INVITATION_MAIL_SENDER':lambda *_:None, 'MAIL_SENDER':lambda *_:None})
 # Only this isolated synthetic fixture can replace the provider; never production.
 if os.getenv('FIELD_MRV_MOCK_AI', 'false').lower() == 'true':
     from app import ai_reviewer

@@ -1,0 +1,17 @@
+{
+  "scope": "Static HTML text candidates only. Dynamic JS/API text and translation quality need separate review.",
+  "language_count": 9,
+  "missing_by_language": {
+    "es": 0,
+    "fr": 0,
+    "hi": 0,
+    "ur": 0,
+    "bn": 0,
+    "ta": 0,
+    "te": 0,
+    "ne": 0
+  },
+  "dictionary_entries": 698,
+  "untranslated_static_candidates": 0,
+  "fallback_text": {}
+}

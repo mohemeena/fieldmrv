@@ -221,3 +221,28 @@ html[dir=rtl] #total { text-align:right; }
 /* Keep the close action available while scrolling long evidence/review dialogs. */
 dialog > .detail-heading { position:sticky; top:-24px; z-index:2; background:#fff; margin:-24px -24px 20px; padding:16px 24px; border-bottom:1px solid #dce2d7; }
 @media(max-width:540px) { dialog > .detail-heading { top:-18px; margin:-18px -18px 18px; padding:14px 18px; } }
+
+/* Progressive report guidance and review queues share the same touch spacing. */
+.report-steps, .attention-queues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.report-steps button, .attention-queues button { white-space: normal; text-align: start; min-width: 0; }
+.report-steps [aria-current=step], .attention-queues [aria-pressed=true] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.attention-queues button { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.attention-queues strong { font-size: 22px; }
+.guide-navigation { margin: 16px 0; }
+#delivery-card { border-inline-start: 4px solid #718454; }
+#delivery-state { font-weight: 650; }
+#delivery-receipts p { padding-block: 8px; border-top: 1px solid var(--border); }
+#report-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 16px; }
+#report-summary dt, #report-summary dd { margin: 0; overflow-wrap: anywhere; }
+#review-blockers, #offline-action { color: #775006; }
+.photo-metadata { padding: 10px; background: #f1f5f3; border-radius: 8px; font-size: 14px; }
+#setup-checks[data-ready=false] { border-inline-start: 4px solid #ad8235; }
+@media (max-width: 480px) {
+  .attention-queues, .report-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .report-steps { gap: 8px; }
+  #report-summary { grid-template-columns: 1fr; gap: 4px; }
+  #report-summary dd { margin-bottom: 12px; }
+  .guide-navigation > button { flex: 1; }
+}
+
+@media (min-width: 900px) { .attention-queues { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

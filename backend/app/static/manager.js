@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-let sequence = 0, projects = [], projectSites = [];
+let sequence = 0, projects = [], projectSites = [], attentionQueue = "";
 let siteMap, sitePin, siteRadius;
 function message(text, kind = '') { $('message').textContent = text; $('message').dataset.kind = kind; }
 const statusLabel = value => ({submitted: 'In review', flagged: 'In review (flagged)', approved: 'Accepted', rejected: 'Rejected'}[value] || value);
@@ -63,20 +63,28 @@ function render(rows) {
 }
 async function loadRecords() {
   const ticket = ++sequence;
+  for(const node of document.querySelectorAll('[data-count]'))node.textContent='—';
   render([]); $('empty').hidden = true;
   if (!$('project').value) { message('No projects assigned to this account.'); return; }
   message('Loading activities…');
   const params = new URLSearchParams();
   if ($('site').value) params.set('site_id', $('site').value);
   if ($('status').value) params.set('status', $('status').value);
-  for (const format of ['csv','pdf']) $('export-'+format).href = `/projects/${$('project').value}/export.${format}?${params}`;
+  if (attentionQueue) params.set('queue', attentionQueue);
+  for (const format of ['csv','pdf']) {
+    const link=$('export-'+format);link.hidden=!!attentionQueue;link.href=`/projects/${$('project').value}/export.${format}?${params}`;
+  }
+  if ($('attention-message')) $('attention-message').textContent=attentionQueue ? 'Showing a focused queue, oldest first. Choose All reports to export the project view.' : 'Unassigned reports are visible to project managers and can still be reviewed.';
   try {
     const rows = await api(`/projects/${$('project').value}/activities?${params}`);
     if (ticket !== sequence) return;
     render(rows); message(`${rows.length} activities loaded.`, 'success');
+    await loadWorkflow(ticket);
   } catch (error) { if (ticket === sequence) message(error.message, 'error'); }
 }
 async function loadProject() {
+  attentionQueue='';updateQueueButtons();
+  $('setup-message').textContent='Checking project setup…';$('setup-list').replaceChildren();
   $('project').disabled = true; $('refresh').disabled = true;
   for(const input of $('project-settings').querySelectorAll('input,select,textarea,button'))input.disabled=true;
   projectSites = [];
@@ -96,7 +104,7 @@ async function loadProject() {
 }
 $('project').addEventListener('change', loadProject);
 $('site').addEventListener('change', loadRecords);
-$('status').addEventListener('change', loadRecords);
+$('status').addEventListener('change',()=>{attentionQueue='';updateQueueButtons();loadRecords();});
 $('refresh').addEventListener('click', loadRecords);
 $('close-detail').addEventListener('click', () => $('detail').close());
 (async () => {
@@ -158,6 +166,7 @@ $('save-fields').onclick = async () => {
     const config = {...project.evidence_config, fields, field_rules:fieldRules, max_photo_age_days:Number($('max-photo-age').value), required_fields: (project.evidence_config.required_fields || []).filter(key => ['notes','batch_reference'].includes(key))};
     const updated = await api(`/projects/${project.id}/configuration`, 'PATCH', config);
     projects = projects.map(p => p.id === updated.id ? updated : p);
+    loadWorkflow();
     $('configuration-message').textContent = 'Fields saved. Workers receive them when they next refresh online.';
   } catch (error) { $('configuration-message').textContent = error.message; }
   finally { $('save-fields').disabled = false; }
@@ -258,6 +267,7 @@ $('site-location-form').addEventListener('submit', async event => {
       latitude: Number($('site-lat').value), longitude: Number($('site-lng').value),
       verification_radius_m: Number($('site-radius').value), address: $('site-address').value});
     projectSites = projectSites.map(s => s.id === updated.id ? updated : s);
+    loadWorkflow();
     $('site-location-message').textContent = 'Site location saved. New photo submissions will be compared with this point.';
   } catch (error) { $('site-location-message').textContent = error.message; }
   finally { $('save-site-location').disabled = false; }
@@ -330,4 +340,36 @@ $('ai-criteria-form').addEventListener('submit',async event=>{
     const updated=await api(`/projects/${project.id}/configuration`,'PATCH',{...project.evidence_config,ai_review});
     projects=projects.map(p=>p.id===updated.id?updated:p);$('ai-criteria-message').textContent='AI review criteria saved.';
   }catch(error){$('ai-criteria-message').textContent=error.message;}finally{button.disabled=false;}
+});
+
+function updateQueueButtons() {
+  for (const button of document.querySelectorAll('#attention-queues button')) button.setAttribute('aria-pressed',String(button.dataset.queue===attentionQueue));
+}
+async function loadWorkflow(ticket=sequence) {
+  if (!$('project').value) return;
+  const projectId=$('project').value, params=new URLSearchParams();if($('site').value)params.set('site_id',$('site').value);
+  try {
+    const result=await api(`/projects/${projectId}/workflow?${params}`);
+    if(ticket!==sequence||projectId!==$('project').value)return;
+    for(const [key,value] of Object.entries(result.counts)){
+      const counter=document.querySelector(`[data-count="${key}"]`);if(counter)counter.textContent=value;
+    }
+    const setup=result.setup, list=$('setup-list');list.replaceChildren();
+    const items=[setup.site_count ? 'Project has sites.' : 'Create at least one site in Project settings.',
+      setup.unlocated_sites.length ? 'Pin each site location in Project settings so photo GPS can be compared.' : 'All existing sites have location coordinates.',
+      setup.active_workers ? 'Active workers are assigned.' : 'Ask an administrator to assign an active farmer to this project.',
+      setup.required_field_count ? 'Required report fields are configured.' : 'Review required fields before collecting reports.'];
+    for(const text of items){const li=document.createElement('li');li.textContent=text;list.append(li);}
+    if(setup.unlocated_sites.length){const li=document.createElement('li');const label=document.createElement('span');label.textContent='Sites needing location: ';const names=document.createElement('span');names.translate=false;names.textContent=setup.unlocated_sites.map(site=>site.name).join(', ');li.append(label,names);list.append(li);}
+    $('setup-message').textContent=setup.ready?'Project setup checks passed.':'Some project setup checks need attention.';
+    $('setup-checks').dataset.ready=String(setup.ready);
+  } catch(error){if(ticket===sequence)$('setup-message').textContent='Could not check project setup. Refresh records to try again.';}
+}
+$('attention-queues')?.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-queue]');if(!button)return;
+  attentionQueue=button.dataset.queue;$('status').value='';updateQueueButtons();loadRecords();
+});
+$('open-project-settings')?.addEventListener('click',()=>{
+  $('project-settings').open=true;$('project-settings').scrollIntoView({behavior:'smooth',block:'start'});
+  requestAnimationFrame(()=>siteMap?.invalidateSize());
 });

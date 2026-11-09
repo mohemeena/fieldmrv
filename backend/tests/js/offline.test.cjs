@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
 const source = fs.readFileSync('backend/app/static/field.js', 'utf8');
+const shellCache = fs.readFileSync('backend/app/static/sw.js', 'utf8').match(/const CACHE = '([^']+)'/)[1];
 const tick = () => new Promise(resolve => setImmediate(resolve));
 function harness(saved, network) {
   const elements = new Map();
@@ -116,7 +117,7 @@ test('service worker serves a neutral offline shell without caching authenticate
   const context = vm.createContext({
     self: {location: {origin: 'https://field.example'}, addEventListener: (name, fn) => { handlers[name] = fn; }, skipWaiting() {}, clients: {claim() {}}},
     caches: {open: async name => ({addAll: async urls => cached.push(...urls), match: async url => ({shell:url,cache:name})}),
-      keys:async()=>['fieldmrv-shell-v8','fieldmrv-shell-v11','unrelated-cache'],delete:async name=>removed.push(name)},
+      keys:async()=>['fieldmrv-shell-v8',shellCache,'unrelated-cache'],delete:async name=>removed.push(name)},
     fetch: async request => { fetched.push(request); throw new Error('Offline'); }, URL
   });
   vm.runInContext(fs.readFileSync('backend/app/static/sw.js', 'utf8'), context);
@@ -127,7 +128,7 @@ test('service worker serves a neutral offline shell without caching authenticate
   assert.deepEqual(removed,['fieldmrv-shell-v8']);
   let fallback; handlers.fetch({request: {url: 'https://field.example/field', method: 'GET', mode: 'navigate'}, respondWith: promise => { fallback = promise; }});
   const offline=await fallback;assert.equal(offline.shell, '/static/offline.html');
-  assert.equal(offline.cache,'fieldmrv-shell-v11');
+  assert.equal(offline.cache,shellCache);
   let intercepted = false;
   handlers.fetch({request: {url: 'https://field.example/auth/me', method: 'GET'}, respondWith: () => { intercepted = true; }});
   handlers.fetch({request: {url: 'https://field.example/activities/id', method: 'PUT'}, respondWith: () => { intercepted = true; }});
@@ -354,4 +355,52 @@ test('invalid queued reports pause for editing while another queued report can s
   });await ready(h);await h.run('flushQueue()');
   assert.equal(h.persisted().queue.length,1);assert.equal(h.persisted().queue[0].id,'bad');
   assert.equal(h.persisted().queue[0].state,'needs_changes');
+});
+
+ test('local HTTP creates valid draft UUIDs without crypto.randomUUID', async () => {
+  const h = harness(draft(), async () => { throw new Error('Disconnected'); });
+  await ready(h);
+  h.context.crypto.randomUUID = undefined;
+  h.context.crypto.getRandomValues = require('node:crypto').webcrypto.getRandomValues.bind(require('node:crypto').webcrypto);
+  const ids = Array.from({length: 50}, () => h.run('draftUUID()'));
+  assert.equal(new Set(ids).size, 50);
+  for (const id of ids) assert.match(id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  await h.run('saveDraft()');
+  assert.doesNotMatch(h.elements.get('sync-status').textContent || '', /randomUUID/);
+});
+
+test('photo storage pressure rejects additions without changing saved evidence', async () => {
+  const h = harness(draft(), async () => { throw new Error('Disconnected'); }); await ready(h);
+  h.context.navigator.storage = {estimate: async () => ({quota: 1000, usage: 990})};
+  const before = h.persisted();
+  await assert.rejects(h.run("changePhotos('production', [{category:'production',base64:'longer-evidence'}])"), /Not enough device storage/);
+  assert.deepEqual(h.persisted(), before);
+  await h.run("changePhotos('production', [])");
+  assert.equal(h.persisted().photos.production.length, 0);
+});
+
+test('photo storage estimates are optional and device limit includes queued evidence', async () => {
+  const h = harness(draft(), async () => { throw new Error('Disconnected'); }); await ready(h);
+  await h.run("photoCapacity({...draft.photos, production:[{base64:'larger'}]})");
+  await assert.rejects(h.run("photoCapacity({production:[{base64:'a'.repeat(64*1024*1024+1)}]})"), /Device photo limit reached/);
+  const total = h.run("draft.queue=[{body:{photos:[{base64:'1234567890'}]}}];devicePhotoBytes()");
+  assert.equal(total, 12);
+});
+
+test('server receipts survive account draft refresh and keep only confirmed report IDs',async()=>{
+ const network=async(url,options)=>{
+  const json=body=>({ok:true,json:async()=>body});
+  if(url==='/auth/me')return json({id:'worker',csrf_token:'fresh'});
+  if(url==='/projects')return json(draft().projects);
+  if(url.includes('/sites'))return json(draft().sites.p);
+  if(url.startsWith('/activities/')&&options?.method==='PUT')return json({id:url.split('/').pop(),project_id:'p',site_id:'s'});
+  throw Error('Unexpected request');
+ };
+ const h=harness(draft(),network);await ready(h);await h.run('submit()');
+ const receipt=h.persisted().receipts?.[0];assert(receipt?.id);
+ assert.equal(h.persisted().fields.project,'p');assert.equal(h.persisted().fields.site,'s');
+ const id=receipt.id;h.run("applyRemote({revision:99,draft:null})");
+ assert.equal(h.run('draft.receipts[0].id'),id);
+ const offline=harness(h.persisted(),async()=>{throw new Error('Disconnected')});await ready(offline);
+ assert.equal(offline.persisted().receipts[0].id,id);
 });

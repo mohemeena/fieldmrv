@@ -8,7 +8,7 @@ const fixture = JSON.parse(fs.readFileSync(path.join(artifactDir,'fixture.json')
     const context = await browser.newContext({...devices['iPhone 13']});
     const page = await context.newPage(), errors=[];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto('http://127.0.0.1:5063/login');
+    await page.addInitScript(()=>localStorage.setItem('fieldmrv.form-layout','all'));await page.goto('http://127.0.0.1:5063/login');
     await page.getByLabel('Username').fill('projectmanager1');
     await page.getByLabel('Password').fill('Manager123!');
     await page.getByRole('button',{name:'Log in',exact:true}).click();

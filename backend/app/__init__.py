@@ -48,6 +48,8 @@ def create_app(config=None):
         response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
         if app.config['SESSION_COOKIE_SECURE']:response.headers['Strict-Transport-Security']='max-age=31536000'
         return response
+    from .translations import register as register_translations
+    register_translations(app)
     db.init_app(app)
     migrate.init_app(app, db)
     from .operations import bp as operations_bp, configure_monitoring
@@ -73,6 +75,8 @@ def create_app(config=None):
     from . import models  # noqa: F401
     from .routes import bp
     app.register_blueprint(bp)
+    from .workflow import bp as workflow_bp
+    app.register_blueprint(workflow_bp)
     from .drafts import bp as drafts_bp
     app.register_blueprint(drafts_bp)
 
