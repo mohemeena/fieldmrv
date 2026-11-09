@@ -1,8 +1,8 @@
 /* Readiness is based on saved data and the actual cached shell, not navigator.onLine. */
 (() => {
   const el=id=>document.getElementById(id);if(!el('offline-readiness'))return;
-  const cacheName='fieldmrv-shell-i18n-9786770f30ae';
-  const assets=['/static/offline.html','/static/field.js', '/static/field-v14.js', '/static/report-workflow.js', '/static/photo-info.js','/static/field.css','/static/field-v14.css','/static/languages.js', '/static/translation-core.js', '/static/translations/catalog.json','/static/offline-status.js'];
+  const cacheName='fieldmrv-shell-i18n-230cfa04ac92';
+  const assets=['/static/offline.html','/static/field.js', '/static/field-v15.js', '/static/report-workflow.js', '/static/photo-info.js','/static/field.css','/static/field-v14.css','/static/languages.js', '/static/translation-core.js', '/static/translations/catalog.json','/static/offline-status.js'];
   let shell=false, checking=false;
   function text(id,value){const node=el(id);if(node&&node.textContent!==value)node.textContent=value;}
   function render(){

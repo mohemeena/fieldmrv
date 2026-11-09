@@ -404,3 +404,13 @@ test('server receipts survive account draft refresh and keep only confirmed repo
  const offline=harness(h.persisted(),async()=>{throw new Error('Disconnected')});await ready(offline);
  assert.equal(offline.persisted().receipts[0].id,id);
 });
+
+test('HEIC and HEIF files are accepted by signature without rewriting their contents',async()=>{
+ const h=harness(draft(),async()=>{throw Error('Disconnected')});await ready(h);
+ const bytes=new Uint8Array([0,0,0,24,102,116,121,112,104,101,105,99,0,0,0,0,104,101,105,99,109,105,102,49]);
+ h.context.heicFile={size:40,type:'',name:'camera.HEIC',slice:()=>({arrayBuffer:async()=>bytes.buffer})};
+ h.context.FileReader=class{readAsDataURL(){this.result='data:image/heic;base64,original-file-bytes';this.onload();}};
+ const result=await h.run("readPhoto(heicFile,'production')");
+ assert.equal(result.content_type,'image/heic');assert.equal(result.base64,'original-file-bytes');
+ assert(h.run('PHOTO_ACCEPT').includes('.heic'));assert(h.run('PHOTO_ACCEPT').includes('.heif'));
+});

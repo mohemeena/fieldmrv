@@ -3,11 +3,37 @@ import base64
 import binascii
 import warnings
 from io import BytesIO
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
+from pillow_heif import register_heif_opener
+
+register_heif_opener()
 from flask import abort
 
 MAX_PHOTO_BYTES = 10 * 1024 * 1024
-MIME_ALIASES = {'image/jpg': 'image/jpeg', 'image/pjpeg': 'image/jpeg'}
+MIME_ALIASES = {'image/jpg': 'image/jpeg', 'image/pjpeg': 'image/jpeg', 'image/heif': 'image/heic'}
+
+HEIF_BRANDS = {b'heic', b'heix', b'hevc', b'hevx', b'mif1', b'msf1'}
+
+
+def is_heif(raw):
+    if len(raw) < 16 or raw[4:8] != b'ftyp': return False
+    size = int.from_bytes(raw[:4], 'big')
+    if size < 16 or size > len(raw): return False
+    brands = [raw[8:12]] + [raw[pos:pos+4] for pos in range(16, min(size, 128), 4)]
+    if any(brand in (b'avif', b'avis') for brand in brands): return False
+    return any(brand in HEIF_BRANDS for brand in brands)
+
+
+def display_photo(raw, mime):
+    """Create a browser-compatible derivative; original bytes remain stored unchanged."""
+    if mime not in ('image/heic', 'image/heif'): return raw, mime
+    with Image.open(BytesIO(raw)) as image:
+        check_dimensions(*image.size)
+        preview = ImageOps.exif_transpose(image)
+        preview.thumbnail((1600, 1600))
+        output = BytesIO()
+        preview.convert('RGB').save(output, format='JPEG', quality=85)
+        return output.getvalue(), 'image/jpeg'
 
 
 def decode_photo(photo):
@@ -20,13 +46,14 @@ def decode_photo(photo):
         abort(400, description='Invalid photo encoding.')
     detected = ('image/jpeg' if raw.startswith(b'\xff\xd8\xff') else
                 'image/png' if raw.startswith(b'\x89PNG\r\n\x1a\n') else
-                'image/webp' if raw.startswith(b'RIFF') and raw[8:12] == b'WEBP' else None)
+                'image/webp' if raw.startswith(b'RIFF') and raw[8:12] == b'WEBP' else
+                'image/heic' if is_heif(raw) else None)
     declared = photo.get('content_type', '')
     if not isinstance(declared, str):
         abort(400, description='Invalid photo format.')
     declared = MIME_ALIASES.get(declared.lower(), declared.lower())
     if not detected or declared and declared != detected or not 0 < len(raw) <= MAX_PHOTO_BYTES:
-        abort(400, description='Use JPG/JPEG, PNG, or WebP photos, at most 10 MB each. HEIC photos must be exported as JPEG.')
+        abort(400, description='Use JPG/JPEG, PNG, WebP, or HEIC/HEIF photos, at most 10 MB each.')
     verify_image(raw, detected)
     return {**photo, 'content_type': detected}, raw
 
@@ -64,12 +91,12 @@ def verify_image(raw, mime):
             with Image.open(BytesIO(raw)) as image:
                 check_dimensions(*image.size)
                 if getattr(image, 'n_frames', 1)!=1: raise ValueError()
-                if image.format not in ('JPEG','PNG','WEBP'): raise ValueError()
+                if image.format not in ('JPEG','PNG','WEBP','HEIF'): raise ValueError()
                 image.verify()
             with Image.open(BytesIO(raw)) as image:
                 image.load()
     except (OSError, ValueError, SyntaxError, IndexError, OverflowError, UnidentifiedImageError, Warning, Image.DecompressionBombError):
-        abort(400, description='Photo is damaged, animated, unsupported, or exceeds 50 megapixels. Choose a readable JPG/JPEG, PNG or WebP original.')
+        abort(400, description='Photo is damaged, animated, unsupported, or exceeds 50 megapixels. Choose a readable JPG/JPEG, PNG, WebP or HEIC/HEIF original.')
 
 
 def check_dimensions(width, height):

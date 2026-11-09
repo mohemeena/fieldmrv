@@ -1,5 +1,5 @@
-const CACHE = 'fieldmrv-shell-i18n-9786770f30ae';
-const ASSETS = ['/static/offline.html', '/static/field.js', '/static/field-v14.js', '/static/report-workflow.js', '/static/photo-info.js', '/static/field.css','/static/field-v14.css', '/static/languages.js', '/static/translation-core.js', '/static/translations/catalog.json', '/static/offline-status.js'];
+const CACHE = 'fieldmrv-shell-i18n-230cfa04ac92';
+const ASSETS = ['/static/offline.html', '/static/field.js', '/static/field-v15.js', '/static/report-workflow.js', '/static/photo-info.js', '/static/field.css','/static/field-v14.css', '/static/languages.js', '/static/translation-core.js', '/static/translations/catalog.json', '/static/offline-status.js'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('fieldmrv-shell-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', event => {

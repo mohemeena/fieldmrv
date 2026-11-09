@@ -10,7 +10,7 @@ Connection and timeout failures use plain-language recovery instructions. Queue-
 
 Offline readiness shows one next action: use HTTPS, wait for initialization, select project/site, check device saving, or download app files. The detailed checklist is expandable to reduce page length. A stable HTTPS origin is still needed; changing a temporary tunnel address creates separate browser storage.
 
-Photo cards show MIME, original size and a local GPS metadata preview for JPEG, PNG eXIf and WebP EXIF. This preview is read-only; the server still verifies image validity, coordinates, timestamps and site distance. Missing or unreadable GPS is explained without rejecting a photo solely on the client. Original bytes are preserved. HEIC conversion, image recompression and long-term object storage were not added.
+Photo cards show MIME, original size and a local GPS metadata preview for JPEG, PNG eXIf and WebP EXIF. This preview is read-only; the server still verifies image validity, coordinates, timestamps and site distance. Missing or unreadable GPS is explained without rejecting a photo solely on the client. Original bytes are preserved. HEIC/HEIF original uploads and JPEG display previews were added on November 9. Image recompression of stored originals and long-term object storage were not added.
 
 ## Manager reporting
 

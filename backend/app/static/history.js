@@ -28,10 +28,11 @@ async function load() {
       }
       const photos = document.createElement('details'), summary = document.createElement('summary'); summary.textContent = 'Photo evidence'; photos.append(summary);
       for (const p of a.photos) {
-        const img = document.createElement('img'); img.src = p.url; img.alt = p.category; img.loading = 'lazy'; img.style.maxWidth = '100%'; const text = document.createElement('p');
+        const img = document.createElement('img'); img.src = p.preview_url || p.url; img.alt = p.category; img.loading = 'lazy'; img.style.maxWidth = '100%'; const text = document.createElement('p');
         const v = p.location_verification || {status: 'not_checked'};
         text.textContent = `${p.category.replaceAll('_',' ')}: ${v.status.replaceAll('_',' ')}${v.latitude != null ? ` · GPS ${v.latitude}, ${v.longitude}` : ''}${v.distance_m != null ? ` · ${v.distance_m} m from site; allowed ${v.radius_m} m` : ''}`;
-        photos.append(text, img);
+        const original=document.createElement('a');original.href=p.url;original.textContent='Download original photo';original.className='correction-link';original.download=p.id+(p.content_type==='image/png'?'.png':p.content_type==='image/webp'?'.webp':['image/heic','image/heif'].includes(p.content_type)?'.heic':'.jpg');
+        photos.append(text, img,original);
       }
       article.append(photos, reportLinks(a), reportTimeline(a));
       if (['flagged','rejected'].includes(a.status) && !a.corrected_by) {

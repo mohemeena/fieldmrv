@@ -71,7 +71,7 @@ def activity_json(a):
             "corrected_by": str(correction.id) if correction else None, "data": a.data, "captured_at": iso(a.captured_at),
             "captured_lat": a.captured_lat, "captured_lng": a.captured_lng,
             "received_at": iso(a.received_at), "photos": [{"id": str(p.id), "url": f"/photos/{p.id}", "category": p.storage_key.split("|", 1)[0], "latitude": p.latitude, "longitude": p.longitude,
-            "sha256": p.sha256, "taken_at": iso(p.taken_at), "content_type": p.content_type, "location_verification": p.location_verification or {"status": "not_checked"}} for p in db.session.query(Photo).filter_by(activity_id=a.id).all()]}
+            "sha256": p.sha256, "taken_at": iso(p.taken_at), "content_type": p.content_type, "preview_url": f"/photos/{p.id}?preview=1" if p.content_type in ("image/heic", "image/heif") else f"/photos/{p.id}", "location_verification": p.location_verification or {"status": "not_checked"}} for p in db.session.query(Photo).filter_by(activity_id=a.id).all()]}
 
 
 @bp.errorhandler(400)
@@ -287,7 +287,11 @@ def get_photo(photo_id):
     encoded = photo.storage_key.split('|', 1)
     if len(encoded) != 2:
         abort(404)
-    return Response(base64.b64decode(encoded[1]), mimetype=photo.content_type,
+    raw=base64.b64decode(encoded[1]);mime=photo.content_type
+    if request.args.get('preview')=='1':
+        from .media import display_photo
+        raw,mime=display_photo(raw,mime)
+    return Response(raw, mimetype=mime,
                     headers={'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'})
 
 

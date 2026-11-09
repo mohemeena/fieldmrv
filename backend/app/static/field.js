@@ -159,14 +159,18 @@ function renderFields() {
   for (const key of config.required_fields) if ($(key)) $(key).required = true;
   lock();
 }
-const PHOTO_ACCEPT = '.jpg,.jpeg,.png,.webp,image/jpeg,image/jpg,image/png,image/webp';
+const PHOTO_ACCEPT = '.jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/jpg,image/png,image/webp,image/heic,image/heif';
 async function readPhoto(file, category) {
   if (!file.size || file.size > 10 * 1024 * 1024) throw new Error('Each photo must be at most 10 MB.');
-  const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const header = new Uint8Array(await file.slice(0, 128).arrayBuffer());
+  const brand=at=>String.fromCharCode(...header.slice(at,at+4));
+  const boxSize=header.length>=16?new DataView(header.buffer).getUint32(0):0;
+  const brands=[brand(8),...Array.from({length:Math.max(0,Math.floor((Math.min(boxSize,header.length)-16)/4))},(_,i)=>brand(16+i*4))];
+  const heif=brand(4)==='ftyp'&&boxSize>=16&&boxSize<=file.size&&!brands.some(value=>['avif','avis'].includes(value))&&brands.some(value=>['heic','heix','hevc','hevx','mif1','msf1'].includes(value));
   const mime = header[0] === 255 && header[1] === 216 && header[2] === 255 ? 'image/jpeg' :
     header[0] === 137 && header[1] === 80 && header[2] === 78 && header[3] === 71 ? 'image/png' :
-    String.fromCharCode(...header.slice(0,4)) === 'RIFF' && String.fromCharCode(...header.slice(8,12)) === 'WEBP' ? 'image/webp' : '';
-  if (!mime) throw new Error('Choose JPG/JPEG, PNG, or WebP. Export HEIC photos as JPEG first.');
+    String.fromCharCode(...header.slice(0,4)) === 'RIFF' && String.fromCharCode(...header.slice(8,12)) === 'WEBP' ? 'image/webp' : heif ? 'image/heic' : '';
+  if (!mime) throw new Error('Choose JPG/JPEG, PNG, WebP, or an original HEIC/HEIF photo.');
   const base64 = await new Promise((resolve, reject) => {
     const reader = new FileReader(); reader.onload = () => resolve(reader.result.split(',')[1]);
     reader.onerror = () => reject(new Error('Could not read that photo. Please choose it again.'));
@@ -265,8 +269,10 @@ function renderPhotos(config) {
       const item = document.createElement('div'); item.className = 'photo-item';
       const details = document.createElement('details'), summary = document.createElement('summary'), img = document.createElement('img');
       summary.textContent = `Preview photo ${index + 1}`; img.alt = `${category.replaceAll('_',' ')} photo ${index + 1}`;
-      details.addEventListener('toggle', () => { img.src = details.open ? `data:${photo.content_type};base64,${photo.base64}` : ''; });
-      details.append(summary, img); item.append(details, picker(`Replace photo ${index + 1}`, false, index));
+      const previewHelp=document.createElement('p');previewHelp.hidden=true;previewHelp.textContent='This browser cannot preview this original photo. It is still attached and will have a viewable preview after upload.';
+      img.onerror=()=>{img.hidden=true;previewHelp.hidden=false;};
+      details.addEventListener('toggle', () => { img.hidden=false;previewHelp.hidden=true;img.src = details.open ? `data:${photo.content_type};base64,${photo.base64}` : ''; });
+      details.append(summary, img, previewHelp); item.append(details, picker(`Replace photo ${index + 1}`, false, index));
       const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'secondary'; remove.textContent = `Remove photo ${index + 1}`;
       remove.disabled = !!draft.pending || busy || !!conflict || !initialized;
       remove.addEventListener('click', async () => {

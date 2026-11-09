@@ -52,7 +52,7 @@ The export refuses to overwrite an existing worksheet and marks every item pendi
 ## Photo/storage behavior
 
 - Original JPEG/PNG/WebP bytes and EXIF remain intact. Automatic canvas compression would remove GPS metadata and change duplicate-evidence hashes, so it is not silently applied.
-- Up to eight photos and 10 MB per image remain enforced. Unsupported HEIC must be exported as JPEG; this release does not introduce HEIC decoding.
+- Up to eight photos and 10 MB per image remain enforced. HEIC/HEIF originals are now supported by the server decoder; compatible JPEG previews are generated without replacing evidence.
 - The photo panel shows encoded evidence usage across active and queued reports, with an approximate browser free-space estimate when supported.
 - Before changing photos, the app checks its 64 MB encoded-photo budget and available browser space. It rejects additions that exceed capacity and leaves saved photos unchanged. Removing photos remains possible when space is low.
 - Quota failures preserve the last successfully saved draft and explain how to export a backup. Estimates are advisory; browsers may deny a write even when estimates look sufficient.

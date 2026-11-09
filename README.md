@@ -224,9 +224,9 @@ original evidence. Each report can have one direct correction; later corrections
 form a chain. Accepted reports must first be reopened for correction. New photo
 GPS checks and a fresh review apply to the corrected report.
 
-JPG/JPEG, PNG, and WebP originals are supported up to 10 MB per file and eight
+JPG/JPEG, PNG, WebP, and HEIC/HEIF originals are supported up to 10 MB per file and eight
 photos per report. MIME aliases and missing browser MIME labels are normalized
-using file signatures. HEIC is not converted; export it as JPEG first. Photo bytes
+using file signatures. HEIC/HEIF originals are preserved, with JPEG display previews generated after upload. Photo bytes
 and metadata are preserved instead of recompressing them. A request is capped at
 112 MB to accommodate base64 evidence; backups store photo bytes once and support
 restoring large pending requests without changing their UUIDs.

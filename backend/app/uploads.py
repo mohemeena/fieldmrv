@@ -42,7 +42,7 @@ def start():
     uid=parse_uuid(data['id']);pid=parse_uuid(data['project_id']);membership(pid,user)
     if (type(data['total_bytes']) is not int or not 0<data['total_bytes']<=MAX_PHOTO_BYTES
         or not isinstance(data['sha256'],str) or not re.fullmatch('[a-f0-9]{64}',data['sha256'])
-        or data['content_type'] not in ('image/jpeg','image/png','image/webp')
+        or data['content_type'] not in ('image/jpeg','image/png','image/webp','image/heic','image/heif')
         or data['category'] not in {c for t in TEMPLATES.values() for c in t['photos']}):
         abort(400,description='Invalid photo metadata or size; each original must be at most 10 MB.')
     existing=db.session.get(UploadSession,uid)

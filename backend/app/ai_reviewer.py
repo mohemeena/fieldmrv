@@ -105,7 +105,10 @@ def make_input(activity, include_photos):
     if include_photos:
         for photo in photos:
             content.append({'type': 'input_text', 'text': 'Image reference: photo:' + str(photo.id)})
-            content.append({'type': 'input_image', 'image_url': 'data:' + photo.content_type + ';base64,' + photo.storage_key.split('|', 1)[1], 'detail': 'low'})
+            from .media import display_photo
+            import base64
+            raw,mime=display_photo(base64.b64decode(photo.storage_key.split('|',1)[1]),photo.content_type)
+            content.append({'type': 'input_image', 'image_url': 'data:' + mime + ';base64,' + base64.b64encode(raw).decode(), 'detail': 'low'})
     return content, refs
 
 

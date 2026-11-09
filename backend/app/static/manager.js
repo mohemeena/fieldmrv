@@ -28,9 +28,10 @@ function showDetail(activity) {
   for (const photo of activity.photos || []) {
     const term = document.createElement('dt'); term.textContent = photo.category.replaceAll('_', ' ');
     const item = document.createElement('dd'); const img = document.createElement('img');
-    img.src = photo.url; img.alt = term.textContent; img.style.maxWidth = '100%'; img.loading = 'lazy';
+    img.src = photo.preview_url || photo.url; img.alt = term.textContent; img.style.maxWidth = '100%'; img.loading = 'lazy';
     const location = document.createElement('p'); location.className = 'photo-verification'; location.textContent = photoLocationText(photo);
-    item.append(img, location); $('detail-fields').append(term, item);
+    const original=document.createElement('a');original.href=photo.url;original.textContent='Download original photo';original.className='correction-link';original.download=photo.id+(photo.content_type==='image/png'?'.png':photo.content_type==='image/webp'?'.webp':['image/heic','image/heif'].includes(photo.content_type)?'.heic':'.jpg');
+    item.append(img, location, original); $('detail-fields').append(term, item);
   }
   $('review-history').replaceChildren(reportLinks(activity), reportTimeline(activity));
   prepareReview(activity);

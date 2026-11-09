@@ -7,7 +7,7 @@
   <meta name="user-id" content="{{ user.id }}">
   <title>FieldMRV · Record activity</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='field-v14.css') }}">
-  <script defer src="{{ url_for('static', filename='field-v14.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='field-v15.js') }}"></script>
 <script defer src="/static/photo-info.js"></script><script defer src="/static/report-workflow.js"></script><script defer src="/static/translation-core.js"></script><script defer src="/static/languages.js?v=13"></script><script defer src="/static/offline-status.js"></script></head>
 <body>
   <header><a href="/" class="brand">Field<span>MRV</span></a><div class="account"><span><span translate="no" dir="auto">{{ user.username }}</span> · <span>Farmer</span></span><form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary" type="submit">Sign out</button></form></div></header>
@@ -41,7 +41,7 @@
           <p id="location-status">Photo GPS metadata is checked automatically against the site after upload. Upload original photos with camera location tags enabled.</p>
           <button type="button" id="capture-location" class="secondary">Capture optional browser location</button>
         </section>
-        <section class="card" data-report-step="2"><h2>Photo evidence</h2><p id="evidence-help"></p><p id="photo-storage" role="status"></p><button id="protect-storage" type="button" class="secondary">Protect offline storage</button><p id="storage-protection" role="status"></p><div id="photo-fields"></div><p>JPG/JPEG, PNG, or WebP; up to 10 MB per photo. Choose distinct photos for each category.</p></section>
+        <section class="card" data-report-step="2"><h2>Photo evidence</h2><p id="evidence-help"></p><p id="photo-storage" role="status"></p><button id="protect-storage" type="button" class="secondary">Protect offline storage</button><p id="storage-protection" role="status"></p><div id="photo-fields"></div><p>JPG/JPEG, PNG, WebP, or HEIC/HEIF; up to 10 MB per photo. Choose distinct photos for each category.</p></section>
         <section class="card" data-report-step="3"><h2>Review before sending</h2><p>Check the project, site, details and photo categories. A report is received only after the server confirms it.</p><dl id="report-summary"></dl><ul id="review-blockers"></ul></section>
         <div class="button-row guide-navigation"><button id="guide-back" type="button" class="secondary">Previous step</button><button id="guide-next" type="button">Continue</button></div>
         <p class="hint">Submitting locks this record until confirmation. Drafts and photos save on this device and sync when connected.</p>

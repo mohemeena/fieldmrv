@@ -48,7 +48,7 @@ function flagEvidenceLinks(flag,activity) {
   for(const ref of flag.evidence_refs || []) {
     if(ref.startsWith('photo:')){
       const photo=activity.photos.find(p=>p.id===ref.slice(6));if(!photo)continue;
-      const link=document.createElement('a');link.href=photo.url;link.target='_blank';link.rel='noopener';link.textContent='View flagged '+photo.category.replaceAll('_',' ')+' photo';row.append(link);
+      const link=document.createElement('a');link.href=photo.preview_url||photo.url;link.target='_blank';link.rel='noopener';link.textContent='View flagged '+photo.category.replaceAll('_',' ')+' photo';row.append(link);
     }else if(ref.startsWith('field:')){
       const key=ref.slice(6),text=document.createElement('span');text.textContent='Check '+key.replaceAll('_',' ')+': '+String(activity.data[key] ?? '');row.append(text);
     }

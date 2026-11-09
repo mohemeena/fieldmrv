@@ -1,6 +1,8 @@
 """Extract GPS from image bytes and snapshot the site comparison at submission."""
 import math
 import warnings
+from io import BytesIO
+from .media import is_heif
 from PIL import Image
 
 
@@ -71,6 +73,11 @@ def exif_bytes(raw):
                 return raw[pos + 8:pos + 8 + size]
             pos += 8 + size + (size % 2)
         return None
+    if is_heif(raw):
+        with Image.open(BytesIO(raw)) as image:
+            chunk=image.info.get('exif')
+            if chunk and len(chunk)>256*1024:raise ValueError('EXIF too large')
+            return chunk or None
     raise ValueError('Unsupported image')
 
 

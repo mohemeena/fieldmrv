@@ -3,75 +3,75 @@
     "es": {
       "provider": "google",
       "last_provider": "google",
-      "generated_at": "2026-11-09T02:22:49.594279+00:00",
+      "generated_at": "2026-11-09T22:04:56.368264+00:00",
       "native_review": "pending",
-      "source_count": 698,
-      "preserved_from_prior_generation": 608,
-      "new_source_count": 90
+      "source_count": 704,
+      "preserved_from_prior_generation": 698,
+      "new_source_count": 6
     },
     "fr": {
       "provider": "google",
       "last_provider": "google",
-      "generated_at": "2026-11-09T02:22:49.594302+00:00",
+      "generated_at": "2026-11-09T22:04:56.368270+00:00",
       "native_review": "pending",
-      "source_count": 698,
-      "preserved_from_prior_generation": 608,
-      "new_source_count": 90
+      "source_count": 704,
+      "preserved_from_prior_generation": 698,
+      "new_source_count": 6
     },
     "hi": {
       "provider": "google",
       "last_provider": "google",
-      "generated_at": "2026-11-09T02:22:49.594306+00:00",
+      "generated_at": "2026-11-09T22:04:56.368271+00:00",
       "native_review": "pending",
-      "source_count": 698,
-      "preserved_from_prior_generation": 608,
-      "new_source_count": 90
+      "source_count": 704,
+      "preserved_from_prior_generation": 698,
+      "new_source_count": 6
     },
     "ur": {
       "provider": "google",
       "last_provider": "google",
-      "generated_at": "2026-11-09T02:22:49.594308+00:00",
+      "generated_at": "2026-11-09T22:04:56.368272+00:00",
       "native_review": "pending",
-      "source_count": 698,
-      "preserved_from_prior_generation": 608,
-      "new_source_count": 90
+      "source_count": 704,
+      "preserved_from_prior_generation": 698,
+      "new_source_count": 6
     },
     "bn": {
       "provider": "google",
       "last_provider": "google",
-      "generated_at": "2026-11-09T02:22:49.594310+00:00",
+      "generated_at": "2026-11-09T22:04:56.368273+00:00",
       "native_review": "pending",
-      "source_count": 698,
-      "preserved_from_prior_generation": 608,
-      "new_source_count": 90
+      "source_count": 704,
+      "preserved_from_prior_generation": 698,
+      "new_source_count": 6
     },
     "ta": {
       "provider": "google",
       "last_provider": "google",
-      "generated_at": "2026-11-09T02:22:49.594312+00:00",
+      "generated_at": "2026-11-09T22:04:56.368274+00:00",
       "native_review": "pending",
-      "source_count": 698,
-      "preserved_from_prior_generation": 608,
-      "new_source_count": 90
+      "source_count": 704,
+      "preserved_from_prior_generation": 698,
+      "new_source_count": 6
     },
     "te": {
       "provider": "google",
       "last_provider": "google",
-      "generated_at": "2026-11-09T02:22:49.594314+00:00",
+      "generated_at": "2026-11-09T22:04:56.368274+00:00",
       "native_review": "pending",
-      "source_count": 698,
-      "preserved_from_prior_generation": 608,
-      "new_source_count": 90
+      "source_count": 704,
+      "preserved_from_prior_generation": 698,
+      "new_source_count": 6
     },
     "ne": {
       "provider": "google",
       "last_provider": "google",
-      "generated_at": "2026-11-09T02:22:49.594316+00:00",
+      "generated_at": "2026-11-09T22:04:56.368275+00:00",
       "native_review": "pending",
-      "source_count": 698,
-      "preserved_from_prior_generation": 608,
-      "new_source_count": 90
+      "source_count": 704,
+      "preserved_from_prior_generation": 698,
+      "new_source_count": 6
     }
   },
-  "catalog_sha256": "2849bb0e07b153e287ba16f6ddb580dd75679a236732f67cf11616b63f3a282a"
+  "catalog_sha256": "70bee7ca02f6d0a054783dedbfd0383fa5bfdfe1f0cb9357c5cd1c9a87482310"
 }

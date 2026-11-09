@@ -7676,5 +7676,71 @@
     "ta": "பொருத்தமான மதிப்பாய்வு வரிசையைத் தேர்ந்தெடுக்கவும்.",
     "te": "సరైన సమీక్షా క్యూను ఎంచుకోండి.",
     "ne": "मान्य समीक्षा लाम छान्नुहोस्।"
+  },
+  "JPG/JPEG, PNG, WebP, or HEIC/HEIF; up to 10 MB per photo. Choose distinct photos for each category.": {
+    "en": "JPG/JPEG, PNG, WebP, or HEIC/HEIF; up to 10 MB per photo. Choose distinct photos for each category.",
+    "es": "JPG/JPEG, PNG, WebP o HEIC/HEIF; hasta 10 MB por foto. Seleccione fotos distintas para cada categoría.",
+    "fr": "Formats de photo : JPG/JPEG, PNG, WebP ou HEIC/HEIF ; jusqu’à 10 Mo par photo. Choisissez des photos différentes pour chaque catégorie.",
+    "hi": "JPG/JPEG, PNG, WebP, या HEIC/HEIF फॉर्मेट में फोटो लें; प्रत्येक फोटो का आकार अधिकतम 10 MB तक हो सकता है। प्रत्येक श्रेणी के लिए अलग-अलग फोटो चुनें।",
+    "ur": "JPG/JPEG، PNG، WebP، یا HEIC/HEIF؛ فی تصویر 10 MB تک۔ ہر زمرے کے لیے الگ الگ تصاویر منتخب کریں۔",
+    "bn": "JPG/JPEG, PNG, WebP, অথবা HEIC/HEIF; প্রতিটি ছবির জন্য সর্বোচ্চ ১০ মেগাবাইট। প্রতিটি বিভাগের জন্য আলাদা ছবি নির্বাচন করুন।",
+    "ta": "JPG/JPEG, PNG, WebP, அல்லது HEIC/HEIF; ஒரு புகைப்படத்திற்கு 10 MB வரை. ஒவ்வொரு வகைக்கும் தனித்தனி புகைப்படங்களைத் தேர்ந்தெடுக்கவும்.",
+    "te": "JPG/JPEG, PNG, WebP, లేదా HEIC/HEIF; ఒక్కో ఫోటోకు 10 MB వరకు. ప్రతి కేటగిరీకి వేర్వేరు ఫోటోలను ఎంచుకోండి.",
+    "ne": "JPG/JPEG, PNG, WebP, वा HEIC/HEIF; प्रति फोटो १० MB सम्म। प्रत्येक कोटीको लागि छुट्टाछुट्टै फोटोहरू छनौट गर्नुहोस्।"
+  },
+  "Choose JPG/JPEG, PNG, WebP, or an original HEIC/HEIF photo.": {
+    "en": "Choose JPG/JPEG, PNG, WebP, or an original HEIC/HEIF photo.",
+    "es": "Elija JPG/JPEG, PNG, WebP o una foto HEIC/HEIF original.",
+    "fr": "Choisissez le format JPG/JPEG, PNG, WebP ou une photo HEIC/HEIF originale.",
+    "hi": "JPG/JPEG, PNG, WebP, या मूल HEIC/HEIF फोटो में से कोई एक चुनें।",
+    "ur": "JPG/JPEG، PNG، WebP، یا اصل HEIC/HEIF تصویر منتخب کریں۔",
+    "bn": "JPG/JPEG, PNG, WebP, অথবা একটি আসল HEIC/HEIF ছবি বেছে নিন।",
+    "ta": "JPG/JPEG, PNG, WebP அல்லது அசல் HEIC/HEIF புகைப்படத்தைத் தேர்ந்தெடுக்கவும்.",
+    "te": "JPG/JPEG, PNG, WebP, లేదా అసలైన HEIC/HEIF ఫోటోను ఎంచుకోండి.",
+    "ne": "JPG/JPEG, PNG, WebP, वा मूल HEIC/HEIF फोटो छनौट गर्नुहोस्।"
+  },
+  "This browser cannot preview this original photo. It is still attached and will have a viewable preview after upload.": {
+    "en": "This browser cannot preview this original photo. It is still attached and will have a viewable preview after upload.",
+    "es": "Este navegador no puede previsualizar la foto original. Aún está adjunta y se podrá ver una vista previa después de subirla.",
+    "fr": "Ce navigateur ne permet pas de prévisualiser cette photo originale. Elle est toujours jointe et un aperçu sera disponible après son téléchargement.",
+    "hi": "यह ब्राउज़र इस मूल फ़ोटो का पूर्वावलोकन नहीं कर सकता। यह अभी भी संलग्न है और अपलोड होने के बाद इसका पूर्वावलोकन देखा जा सकेगा।",
+    "ur": "یہ براؤزر اس اصل تصویر کا پیش منظر نہیں دیکھ سکتا۔ یہ اب بھی منسلک ہے اور اپ لوڈ کے بعد اس کا دیکھنے کے قابل پیش نظارہ ہوگا۔",
+    "bn": "এই ব্রাউজারটি মূল ছবিটি প্রিভিউ করতে পারছে না। এটি এখনও সংযুক্ত আছে এবং আপলোড করার পর এর একটি প্রিভিউ দেখা যাবে।",
+    "ta": "இந்த உலாவியால் இந்த அசல் புகைப்படத்தை முன்னோட்டமிட முடியாது. அது இன்னும் இணைக்கப்பட்டுள்ளது, பதிவேற்றிய பிறகு அதன் முன்னோட்டம் பார்க்கக் கிடைக்கும்.",
+    "te": "ఈ బ్రౌజర్ ఈ అసలు ఫోటోను ప్రివ్యూ చేయలేదు. ఇది ఇప్పటికీ జతచేయబడి ఉంది మరియు అప్‌లోడ్ చేసిన తర్వాత వీక్షించదగిన ప్రివ్యూను కలిగి ఉంటుంది.",
+    "ne": "यो ब्राउजरले यो मूल तस्बिरको पूर्वावलोकन गर्न सक्दैन। यो अझै पनि संलग्न छ र अपलोड पछि हेर्न सकिने पूर्वावलोकन हुनेछ।"
+  },
+  "Download original photo": {
+    "en": "Download original photo",
+    "es": "Descargar foto original",
+    "fr": "Télécharger la photo originale",
+    "hi": "मूल फोटो डाउनलोड करें",
+    "ur": "اصل تصویر ڈاؤن لوڈ کریں۔",
+    "bn": "আসল ছবিটি ডাউনলোড করুন",
+    "ta": "அசல் புகைப்படத்தைப் பதிவிறக்கவும்",
+    "te": "అసలు ఫోటోను డౌన్‌లోడ్ చేయండి",
+    "ne": "मूल फोटो डाउनलोड गर्नुहोस्"
+  },
+  "Use JPG/JPEG, PNG, WebP, or HEIC/HEIF photos, at most 10 MB each.": {
+    "en": "Use JPG/JPEG, PNG, WebP, or HEIC/HEIF photos, at most 10 MB each.",
+    "es": "Utilice fotos en formato JPG/JPEG, PNG, WebP o HEIC/HEIF, con un tamaño máximo de 10 MB cada una.",
+    "fr": "Utilisez des photos au format JPG/JPEG, PNG, WebP ou HEIC/HEIF, d'une taille maximale de 10 Mo chacune.",
+    "hi": "अधिकतम 10 एमबी आकार की जेपीजी/जेपीजी, पीएनजी, वेबपी या एचईआईसी/एचईआईएफ फॉर्मेट की तस्वीरें ही इस्तेमाल करें।",
+    "ur": "JPG/JPEG، PNG، WebP، یا HEIC/HEIF تصاویر استعمال کریں، ہر ایک میں زیادہ سے زیادہ 10 MB۔",
+    "bn": "JPG/JPEG, PNG, WebP, বা HEIC/HEIF ফরম্যাটের ছবি ব্যবহার করুন, প্রতিটির সাইজ সর্বোচ্চ ১০ মেগাবাইট হতে হবে।",
+    "ta": "JPG/JPEG, PNG, WebP, அல்லது HEIC/HEIF புகைப்படங்களை, ஒவ்வொன்றும் அதிகபட்சம் 10 MB அளவில் பயன்படுத்தவும்.",
+    "te": "JPG/JPEG, PNG, WebP, లేదా HEIC/HEIF ఫోటోలను ఉపయోగించండి, ఒక్కొక్కటి గరిష్టంగా 10 MB ఉండాలి.",
+    "ne": "JPG/JPEG, PNG, WebP, वा HEIC/HEIF तस्बिरहरू प्रयोग गर्नुहोस्, प्रत्येकको अधिकतम १० MB।"
+  },
+  "Photo is damaged, animated, unsupported, or exceeds 50 megapixels. Choose a readable JPG/JPEG, PNG, WebP or HEIC/HEIF original.": {
+    "en": "Photo is damaged, animated, unsupported, or exceeds 50 megapixels. Choose a readable JPG/JPEG, PNG, WebP or HEIC/HEIF original.",
+    "es": "La foto está dañada, animada, no es compatible o supera los 50 megapíxeles. Elija un original legible en formato JPG/JPEG, PNG, WebP o HEIC/HEIF.",
+    "fr": "La photo est endommagée, animée, non prise en charge ou dépasse 50 mégapixels. Veuillez choisir un fichier original lisible au format JPG/JPEG, PNG, WebP ou HEIC/HEIF.",
+    "hi": "फोटो क्षतिग्रस्त है, एनिमेटेड है, समर्थित नहीं है, या 50 मेगापिक्सेल से अधिक है। कृपया पठनीय JPG/JPEG, PNG, WebP या HEIC/HEIF मूल फ़ाइल चुनें।",
+    "ur": "تصویر خراب، متحرک، غیر تعاون یافتہ، یا 50 میگا پکسلز سے زیادہ ہے۔ پڑھنے کے قابل JPG/JPEG، PNG، WebP یا HEIC/HEIF اصل کا انتخاب کریں۔",
+    "bn": "ছবিটি ক্ষতিগ্রস্ত, অ্যানিমেটেড, অসমর্থিত, অথবা ৫০ মেগাপিক্সেলের বেশি। একটি পাঠযোগ্য JPG/JPEG, PNG, WebP বা HEIC/HEIF মূল ফাইল বেছে নিন।",
+    "ta": "புகைப்படம் சேதமடைந்திருந்தாலோ, அசைவூட்டப்பட்டிருந்தாலோ, ஆதரிக்கப்படாததாக இருந்தாலோ, அல்லது 50 மெகாபிக்சல்களுக்கு மேல் இருந்தாலோ, படிக்கக்கூடிய JPG/JPEG, PNG, WebP அல்லது HEIC/HEIF மூலப் படத்தைத் தேர்ந்தெடுக்கவும்.",
+    "te": "ఫోటో పాడైపోయినా, యానిమేటెడ్‌గా ఉన్నా, సపోర్ట్ చేయకపోయినా, లేదా 50 మెగాపిక్సెల్‌లను మించి ఉన్నా. స్పష్టంగా చదవగలిగే JPG/JPEG, PNG, WebP లేదా HEIC/HEIF ఒరిజినల్‌ను ఎంచుకోండి.",
+    "ne": "तस्बिर बिग्रिएको छ, एनिमेटेड छ, असमर्थित छ, वा ५० मेगापिक्सेल भन्दा बढी छ। पढ्न सकिने JPG/JPEG, PNG, WebP वा HEIC/HEIF मूल छनोट गर्नुहोस्।"
   }
 }
