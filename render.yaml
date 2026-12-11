@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: fieldmrv
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deployment/Dockerfile
+    healthCheckPath: /ready
+    dockerCommand: >-
+      sh -ec 'export PUBLIC_BASE_URL="${RENDER_EXTERNAL_URL:?}"
+      ALLOWED_HOSTS="${RENDER_EXTERNAL_HOSTNAME:?}";
+      flask --app app db upgrade;
+      exec gunicorn --bind "0.0.0.0:${PORT:?}" --workers 1 --threads 2
+      --timeout 120 --access-logfile - --access-logformat "%(h)s %(s)s %(L)s"
+      "app:create_app()"'
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PRODUCTION
+        value: "true"
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: AI_REVIEW_ENABLED
+        value: "false"
+      - key: EMAIL_NOTIFICATIONS_ENABLED
+        value: "false"
